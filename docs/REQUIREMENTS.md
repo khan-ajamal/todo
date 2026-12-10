@@ -1,0 +1,158 @@
+# ToDo for iOS: Version 1 Requirements
+
+Status: **draft for sign-off** (10 Dec 2026). "ToDo" is a working title.
+
+Everything under "Decided" was chosen explicitly. Items under "Assumptions"
+are my fill-ins for details we did not discuss; they are frozen along with the
+rest unless changed at sign-off.
+
+## 1. Product
+
+| # | Decided |
+|---|---------|
+| P1 | Public App Store product, free, no in-app purchases. |
+| P2 | iPhone only. No iPad, Watch, or Mac in v1. |
+| P3 | Minimum iOS 26. Design follows the Apple Human Interface Guidelines. |
+| P4 | Single user. No shared lists, no assignment. |
+| P5 | No deadline: ship when the full scope below is done and polished. |
+| P6 | Languages: English and Hindi. |
+
+## 2. Data and sync
+
+| # | Decided |
+|---|---------|
+| D1 | Data is stored on device and synced through the user's private iCloud database. No account, no sign-in, no server of ours. |
+| D2 | The app is fully usable offline and when iCloud is unavailable; it syncs when it can. |
+| D3 | No import or export in v1 (including no Apple Reminders import). |
+
+## 3. Tasks
+
+| # | Decided |
+|---|---------|
+| T1 | A task has: title, done state, notes, due date, optional due time, priority, subtasks, repeat rule, optional location reminder, and exactly one list. |
+| T2 | Priority has four levels: None, Low, Medium, High. There is no separate flag. |
+| T3 | Subtasks are a simple checklist: title and checkbox only, one level deep. The parent shows progress (for example 2/5). Subtasks have no dates, reminders, or priority, and completing them never auto-completes the parent. |
+| T4 | Repeat uses presets only: daily, weekdays, weekly, monthly, yearly. Completing a repeating task creates the next occurrence. |
+| T5 | Repeats follow the schedule, not the completion date. Missed occurrences are skipped, not stacked. |
+| T6 | No attachments. |
+
+## 4. Lists
+
+| # | Decided |
+|---|---------|
+| L1 | Users create multiple lists. No tags, no sections. |
+| L2 | A built-in Inbox list always exists and cannot be deleted. Tasks created without a list go there (quick-add, Siri, widget, share sheet). |
+| L3 | Each list has a name, a colour from a fixed palette, and an SF Symbol icon. Both appear in widgets. |
+| L4 | Within a list, tasks are manually ordered by drag by default, with a sort menu: manual, due date, priority, title, date created. Manual order syncs. |
+
+## 5. Navigation and views
+
+| # | Decided |
+|---|---------|
+| N1 | Tab bar with four tabs: Today, Upcoming, Lists, Search. The app opens on Today. |
+| N2 | Today shows an Overdue group at the top, then tasks due today. Overdue tasks keep their original date until done or rescheduled. There is no bulk reschedule. |
+| N3 | Upcoming is a scrolling list grouped by day (Tomorrow, then dated headers, then Later). No calendar grid. |
+| N4 | Search covers task titles, notes, and subtasks, across active and completed tasks, with filters for list, priority, and completed. |
+
+## 6. Adding tasks
+
+| # | Decided |
+|---|---------|
+| A1 | Quick-add parses natural-language dates and times from the typed title ("Call dentist tomorrow 3pm"). The detected phrase is highlighted and can be removed to keep it as plain text. |
+| A2 | Parsing covers dates and times only. No list or priority shortcuts in text. |
+| A3 | Parsing works in English, Hindi in Devanagari ("कल शाम 5 बजे"), and romanised Hindi ("kal shaam 5 baje"). |
+
+## 7. Completing and deleting
+
+| # | Decided |
+|---|---------|
+| C1 | A completed task stays in place, struck through, until the end of the day, then moves to a Completed view. |
+| C2 | Completed tasks are kept according to a setting: forever, 1 year, or 30 days. |
+| C3 | Deleting a task is immediate with a brief Undo. Deleting a list asks for confirmation. There is no Recently Deleted area. |
+
+## 8. Reminders and notifications
+
+| # | Decided |
+|---|---------|
+| R1 | A task with a due time notifies at that time. |
+| R2 | Tasks with a date but no time do not notify individually. Instead, one morning summary notification lists what is due that day. |
+| R3 | Reminder notifications carry two actions: Mark Done and Snooze. |
+| R4 | Snooze offers a fixed set: in 1 hour, this evening, tomorrow morning. |
+| R5 | Location reminders: notify on arriving at or leaving any place, chosen by address search or a dropped pin. |
+| R6 | The app icon badge is a setting: off, overdue only, or overdue plus due today. |
+
+## 9. Widgets
+
+| # | Decided |
+|---|---------|
+| W1 | Home Screen widgets in small, medium, and large. |
+| W2 | Each Home Screen widget is configurable to show Today, Upcoming, or any one list. Several widgets can show different lists. |
+| W3 | Tasks can be marked done directly in the widget without opening the app. |
+| W4 | Adding from a widget: a + button opens the app straight into quick-add with the keyboard up. (iOS widgets cannot accept typed text.) |
+| W5 | Lock Screen widgets, four kinds: progress ring (done / total today), next task (rectangular), inline count ("3 tasks left today"), and a quick-add button. |
+| W6 | A Control Center control that opens quick-add. It can also be assigned to the Action button and the Lock Screen corners. |
+| W7 | A setting, "Show task details when locked", off by default. When off, a locked device shows counts and placeholders instead of titles, and marking done requires unlocking. |
+| W8 | No Live Activity or Dynamic Island in v1. |
+
+## 10. System integrations
+
+| # | Decided |
+|---|---------|
+| S1 | Siri and Shortcuts actions: add a task, and mark a task done. |
+| S2 | Share sheet extension: a small editable sheet with the title pre-filled from the shared page title or text, the link saved in notes, and list and date choices before saving. |
+| S3 | Spotlight: tasks and lists appear in system search and open in the app. |
+| S4 | Focus filters: a Focus can limit the app to chosen lists. Hidden lists disappear from the app, widgets, and badge count, and their reminders are held until the Focus ends. |
+
+## 11. First launch, accessibility, privacy
+
+| # | Decided |
+|---|---------|
+| O1 | First launch is a short welcome flow followed by a step-by-step guide to adding the Home Screen, Lock Screen, and Control Center widgets. |
+| X1 | Accessibility baseline is a launch requirement: VoiceOver, Dynamic Type up to the largest accessibility sizes, Dark Mode, Reduce Motion, Increase Contrast. |
+| V1 | Anonymous usage analytics and crash reporting through Firebase, on by default, with an off switch in Settings. |
+
+## 12. Technical foundation
+
+| # | Decided |
+|---|---------|
+| E1 | SwiftUI and SwiftData, with CloudKit sync. |
+| E2 | WidgetKit and App Intents for widgets, controls, Siri, and Focus filters, sharing one data store with the app through an App Group. |
+
+## 13. Assumptions to confirm
+
+These fill gaps we did not discuss.
+
+1. "End of day" for C1 is local midnight.
+2. Morning summary (R2) fires at 08:00 by default, adjustable in Settings, and also mentions the overdue count. It is skipped on days with nothing due.
+3. Snooze times (R4): "this evening" is 18:00 and "tomorrow morning" is 09:00.
+4. Undo (C3) is available for about 5 seconds.
+5. The Lists tab also offers two smart views: All and Completed.
+6. In widgets, a task ticked off shows struck through briefly, then drops off so the next task can take its place.
+7. Marking a repeating task done from a widget, notification, or Siri creates the next occurrence exactly as in the app.
+8. Analytics never include task titles, notes, list names, or locations. No advertising identifier is used, so there is no tracking permission prompt.
+9. Notification and location permissions are requested when first needed, not during the welcome flow, except that the welcome flow offers notifications once.
+10. Settings contains: default morning summary time, badge mode, completed-task retention, show details when locked, analytics switch, language follows the system.
+
+## 14. Open decisions
+
+| # | Open | How it gets closed |
+|---|------|--------------------|
+| Q1 | Visual style: pure system look or a distinct custom style. | Mock up the same screens both ways, then choose. |
+| Q2 | App name. | I propose options after the design round. |
+
+## 15. Risks and consequences of these choices
+
+1. **Shared lists later would be costly.** SwiftData's CloudKit sync covers private data only. Adding sharing after v1 likely means moving the storage layer to Core Data. Accepted for now given P4.
+2. **Romanised Hindi parsing is custom work.** The system's date detection does not understand "kal shaam 5 baje", so A3 needs a parser of our own with its own test suite. Ambiguity ("kal" means both yesterday and tomorrow) is resolved as the future.
+3. **Morning summary can be stale.** It is scheduled on the device ahead of time. A task added on another device overnight may be missing from the summary until the app next refreshes in the background.
+4. **Holding reminders during a Focus (S4) is best-effort.** The app reschedules pending reminders when a Focus turns on or off. If iOS does not wake the app at that moment, a reminder could arrive late or slip through.
+5. **Location reminders are capped by iOS** at 20 monitored places per app. With more than 20 active location tasks, the app must prioritise the nearest ones. I earlier said these need "Always" location access; they can work with "While Using" access, which is the lighter request we should make.
+6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
+7. **Two existing mockups need rework.** The screens on the design canvas predate these decisions: they put a + button in the tab bar (the guidelines reserve tab bars for navigation), use a single flag instead of four priority levels, and are not in the iOS 26 visual language.
+
+## 16. Out of scope for v1
+
+iPad, Apple Watch, and Mac apps; shared lists and assignment; tags and sections;
+custom repeat rules; attachments; Live Activities; Apple Reminders import;
+import and export; app lock; in-app purchases; languages other than English and
+Hindi; right-to-left layouts.
