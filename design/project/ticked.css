@@ -1,0 +1,134 @@
+/* Ticked design tokens. The ONLY place colours live.
+   Light values on :root (so a part shown alone is light) and on .tk.
+   A board's root is <div class="tk" data-theme="light|dark">. */
+
+:root, .tk {
+  /* Surfaces */
+  --bg: #F2F2F7;            /* page, grouped background */
+  --card: #FFFFFF;          /* card on the page */
+  --sheet: #F2F2F7;         /* sheet background */
+  --sheet-card: #FFFFFF;    /* card inside a sheet */
+  --fill: #E9E9EE;          /* chips, segments, selected tab pill */
+  --selected: #E5E5EA;      /* selected row in a split view */
+  --segment-on: #FFFFFF;    /* selected segment in a segmented control */
+  --sep: #E5E5EA;           /* dividers */
+  --dim: rgba(0, 0, 0, 0.32);
+  --wallpaper: #4E5867;     /* Home Screen and Lock Screen stand-in */
+  --keyboard: #D3D5DB;
+  --map: #E9EBEF;
+  --map-road: #FFFFFF;
+  --hardware: #000000;      /* camera and Dynamic Island, black in both modes */
+
+  /* Text and lines */
+  --label: #000000;
+  --label2: #636366;
+  --ring: #8E8E93;          /* empty checkbox */
+  --on-tint: #FFFFFF;       /* text and glyphs on a tint fill */
+
+  /* Accent */
+  --tint: #0066CC;          /* tinted text and icons */
+  --tint-fill: #0066CC;     /* filled buttons */
+  --tint-bg: #DCEBFB;       /* tinted chip background */
+  --red: #D70015;
+  --switch-on: #34C759;
+
+  /* Liquid Glass stand-in */
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --sheet-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+
+  /* Widgets on the wallpaper: clear and tinted renderings, Lock Screen, Control Centre */
+  --widget-ink: #FFFFFF;                       /* content on a clear, tinted or Lock Screen widget */
+  --widget-ink2: rgba(255, 255, 255, 0.9);    /* secondary content there */
+  --widget-clear: rgba(255, 255, 255, 0.12);   /* clear widget surface, Lock Screen widget background */
+  --widget-clear-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --widget-tinted: rgba(160, 96, 24, 0.62);    /* tinted widget surface */
+  --widget-chip: rgba(255, 255, 255, 0.24);    /* badge on a clear or tinted widget, Control Centre control */
+  --widget-track: rgba(255, 255, 255, 0.3);    /* empty part of a ring, hidden-detail placeholder */
+  --glass-filter: blur(20px) saturate(180%);
+
+  /* List palette: fill is the tile behind a white glyph, ink is coloured text */
+  --c-blue: #0066CC;     --c-blue-ink: #0066CC;
+  --c-indigo: #5B4FD6;   --c-indigo-ink: #5B4FD6;
+  --c-purple: #8E3FB8;   --c-purple-ink: #8E3FB8;
+  --c-pink: #C2185B;     --c-pink-ink: #C2185B;
+  --c-red: #D70015;      --c-red-ink: #D70015;
+  --c-orange: #B25000;   --c-orange-ink: #B25000;
+  --c-gold: #8A6A00;     --c-gold-ink: #8A6A00;
+  --c-green: #1B7F4B;    --c-green-ink: #1B7F4B;
+  --c-teal: #00707A;     --c-teal-ink: #00707A;
+  --c-sky: #0A6C9E;      --c-sky-ink: #0A6C9E;
+  --c-brown: #7A5230;    --c-brown-ink: #7A5230;
+  --c-graphite: #636366; --c-graphite-ink: #636366;
+}
+
+.tk[data-theme="dark"] {
+  --bg: #000000;
+  --card: #1C1C1E;
+  --sheet: #1C1C1E;
+  --sheet-card: #2C2C2E;
+  --fill: #3A3A3C;
+  --selected: #3A3A3C;
+  --segment-on: #636366;
+  --sep: #38383A;
+  --dim: rgba(0, 0, 0, 0.55);
+  --wallpaper: #39465A;
+  --keyboard: #2A2A2C;
+  --map: #2B2D33;
+  --map-road: #3A4047;
+
+  --label: #FFFFFF;
+  --label2: #AEAEB2;
+  --ring: #8E8E93;
+  --on-tint: #FFFFFF;
+
+  --tint: #5AB0FF;
+  --tint-fill: #0A84FF;
+  --tint-bg: #12365C;
+  --red: #FF6961;
+  --switch-on: #30D158;
+
+  --glass: rgba(44, 44, 46, 0.92);
+  --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --sheet-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+  --widget-ink: #FFFFFF;
+  --widget-ink2: rgba(255, 255, 255, 0.88);
+  --widget-clear: rgba(255, 255, 255, 0.1);
+  --widget-clear-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --widget-tinted: rgba(150, 90, 22, 0.55);
+  --widget-chip: rgba(255, 255, 255, 0.18);
+  --widget-track: rgba(255, 255, 255, 0.25);
+
+  --c-blue: #0079F2;     --c-blue-ink: #3B9DFF;
+  --c-indigo: #786EDD;   --c-indigo-ink: #9991E5;
+  --c-purple: #A45FC8;   --c-purple-ink: #BB87D6;
+  --c-pink: #E52F77;     --c-pink-ink: #ED71A2;
+  --c-red: #F80018;      --c-red-ink: #FF6776;
+  --c-orange: #CC5B00;   --c-orange-ink: #FC7100;
+  --c-gold: #9C7800;     --c-gold-ink: #C09300;
+  --c-green: #1E8E54;    --c-green-ink: #25AF68;
+  --c-teal: #008A96;     --c-teal-ink: #00ABBA;
+  --c-sky: #0C83C0;      --c-sky-ink: #0FA2ED;
+  --c-brown: #A67041;    --c-brown-ink: #C29065;
+  --c-graphite: #8E8E93; --c-graphite-ink: #AEAEB2;
+}
+
+/* Base. .tk is a board root (sets the theme); .tkp is a shared part's root (never sets the theme). */
+.tk, .tkp { font-family: Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; color: var(--label); }
+.tk a, .tkp a { color: inherit; text-decoration: none; }
+.tk button, .tkp button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.tk h1, .tk h2, .tk p, .tkp h1, .tkp h2, .tkp p { margin: 0; }
+
+/* iOS text styles (Inter stands in for San Francisco) */
+.t-clock { font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.02em; }
+.t-large { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em; }
+.t-title1 { font-size: 28px; line-height: 34px; font-weight: 700; }
+.t-title2 { font-size: 22px; line-height: 28px; font-weight: 700; }
+.t-head { font-size: 17px; line-height: 22px; font-weight: 600; }
+.t-body { font-size: 17px; line-height: 22px; font-weight: 400; }
+.t-sub { font-size: 15px; line-height: 20px; font-weight: 400; }
+.t-sub-b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.t-foot { font-size: 13px; line-height: 18px; font-weight: 400; }
+.t-cap { font-size: 12px; line-height: 16px; font-weight: 400; }
+.t-tab { font-size: 11px; line-height: 13px; font-weight: 600; }

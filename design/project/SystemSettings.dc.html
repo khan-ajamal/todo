@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
+<div aria-hidden="true" inert style="position: absolute; inset: 0; pointer-events: none"><dc-import name="Main" theme="{{theme}}" hint-size="390px,844px"></dc-import></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: var(--dim)"></div>
+
+<div style="position: absolute; left: 0; right: 0; top: 56px; bottom: 0; box-sizing: border-box; padding: 12px 16px 0; border-radius: 34px 34px 0 0; background: var(--sheet); box-shadow: var(--sheet-shadow); display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+<dc-import name="BarButton" icon="xmark" label="Close" href="{{main}}" hint-size="44px,44px"></dc-import>
+<h1 class="t-head">Settings</h1>
+<span aria-hidden="true" style="width: 44px"></span>
+</div>
+
+<h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Reminders</h2>
+<div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<div style="height: 52px; padding-left: 16px; display: flex; align-items: center">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--sep)">
+<span id="lbl-summary" class="t-body" style="flex: 1">Morning Summary</span>
+<button class="t-body" aria-labelledby="lbl-summary time-summary" style="height: 44px; display: flex; align-items: center"><span id="time-summary" style="height: 34px; padding: 0 11px; border-radius: 17px; background: var(--fill); display: flex; align-items: center">08:00</span></button>
+</span>
+</div>
+<button style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; text-align: left">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 6px">
+<span class="t-body" style="flex: 1">App Icon Badge</span>
+<span class="t-body" style="color: var(--label2)">Overdue and Today</span>
+<span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="upDown" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span>
+</span>
+</button>
+</div>
+
+<h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Completed</h2>
+<div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<button style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; text-align: left">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 6px">
+<span class="t-body" style="flex: 1">Keep Completed Tasks</span>
+<span class="t-body" style="color: var(--label2)">Forever</span>
+<span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="upDown" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span>
+</span>
+</button>
+</div>
+
+<div style="margin-top: 20px; background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<div style="height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 8px">
+<span id="lbl-locked" class="t-body" style="flex: 1">Show Task Details When Locked</span>
+<button role="switch" aria-checked="{{lockedChecked}}" aria-labelledby="lbl-locked" onClick="{{toggleLocked}}" style="width: 51px; height: 44px; flex: none; display: flex; align-items: center"><span style="width: 51px; height: 31px; box-sizing: border-box; padding: 2px; border-radius: 16px; background: {{lockedBg}}; display: flex; justify-content: {{lockedJustify}}"><span style="width: 27px; height: 27px; border-radius: 14px; background: var(--on-tint); box-shadow: var(--glass-shadow)"></span></span></button>
+</div>
+</div>
+<p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Show task titles in widgets and notifications while iPhone is locked, and allow marking tasks as done without unlocking.</p>
+
+<div style="margin-top: 20px; background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<div style="height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 8px">
+<span id="lbl-usage" class="t-body" style="flex: 1">Share Usage Data</span>
+<button role="switch" aria-checked="{{usageChecked}}" aria-labelledby="lbl-usage" onClick="{{toggleUsage}}" style="width: 51px; height: 44px; flex: none; display: flex; align-items: center"><span style="width: 51px; height: 31px; box-sizing: border-box; padding: 2px; border-radius: 16px; background: {{usageBg}}; display: flex; justify-content: {{usageJustify}}"><span style="width: 27px; height: 27px; border-radius: 14px; background: var(--on-tint); box-shadow: var(--glass-shadow)"></span></span></button>
+</div>
+</div>
+<p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Usage and crash data is anonymous and never includes your tasks, notes, lists or locations.</p>
+
+<div style="margin-top: 20px; background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<a href="{{guide}}" style="height: 52px; padding-left: 16px; display: flex; align-items: center">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--sep)">
+<span class="t-body" style="flex: 1">Add Widgets</span>
+<span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="chevronRight" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span>
+</span>
+</a>
+<button style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; text-align: left">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 6px">
+<span class="t-body" style="flex: 1">About Ticked</span>
+<span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="chevronRight" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var theme = this.props.theme ?? 'light';
+    var dk = theme === 'dark' ? 'Dark' : '';
+    var s = this.state || {};
+    var locked = !!s.locked;
+    var usage = s.usage === undefined ? true : s.usage;
+    return {
+      theme: theme,
+      main: 'Main' + dk + '.dc.html',
+      guide: 'SystemWidgetGuide' + dk + '.dc.html',
+      lockedChecked: locked ? 'true' : 'false',
+      lockedBg: locked ? 'var(--switch-on)' : 'var(--fill)',
+      lockedJustify: locked ? 'flex-end' : 'flex-start',
+      toggleLocked: function () { self.setState({ locked: !locked }); },
+      usageChecked: usage ? 'true' : 'false',
+      usageBg: usage ? 'var(--switch-on)' : 'var(--fill)',
+      usageJustify: usage ? 'flex-end' : 'flex-start',
+      toggleUsage: function () { self.setState({ usage: !usage }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

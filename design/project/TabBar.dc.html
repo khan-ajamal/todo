@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="tkp" style="width: {{width}}px; height: 62px; display: flex; justify-content: space-between; align-items: center">
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="{{tabsLabel}}" style="width: 286px; height: 62px; box-sizing: border-box; padding: 4px; border-radius: 31px; background: var(--glass); box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
+<a href="{{tab.href}}" aria-current="{{tab.current}}" class="t-tab" style="border-radius: 27px; background: {{tab.bg}}; color: {{tab.color}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><dc-import name="Icon" icon="{{tab.icon}}" hint-size="24px,24px"></dc-import>{{tab.label}}</a>
+</sc-for>
+</nav>
+<a href="{{searchHref}}" aria-label="{{searchLabel}}" style="width: 62px; height: 62px; border-radius: 31px; background: var(--glass); box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="search" hint-size="24px,24px"></dc-import></a>
+</sc-if>
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{ false }}">
+<a href="{{todayHref}}" aria-label="{{backLabel}}" style="width: 62px; height: 62px; border-radius: 31px; background: var(--glass); box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="tabToday" hint-size="24px,24px"></dc-import></a>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"selected":{"editor":"enum","default":"today","options":["today","upcoming","lists"]},"collapsed":{"editor":"boolean","default":false},"width":{"editor":"int","default":358},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"lang":{"editor":"enum","default":"en","options":["en","hi"]},"$preview":{"width":358,"height":62}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var sel = this.props.selected ?? 'today';
+    var dark = (this.props.theme ?? 'light') === 'dark';
+    var hi = (this.props.lang ?? 'en') === 'hi';
+    var dk = dark ? 'Dark' : '';
+    function href(n) { return n + dk + '.dc.html'; }
+    var defs = [
+      { id: 'today', icon: 'tabToday', label: hi ? 'आज' : 'Today', href: href('Main') },
+      { id: 'upcoming', icon: 'tabUpcoming', label: hi ? 'आगामी' : 'Upcoming', href: href('SystemUpcoming') },
+      { id: 'lists', icon: 'tabLists', label: hi ? 'सूचियाँ' : 'Lists', href: href('SystemLists') }
+    ];
+    var collapsed = !!this.props.collapsed;
+    return {
+      width: this.props.width ?? 358,
+      full: !collapsed,
+      collapsed: collapsed,
+      tabsLabel: hi ? 'टैब' : 'Tabs',
+      searchLabel: hi ? 'खोजें' : 'Search',
+      backLabel: 'Back to Today',
+      searchHref: href('SystemSearch'),
+      todayHref: href('Main'),
+      tabs: defs.map(function (t) {
+        var on = t.id === sel;
+        return { icon: t.icon, label: t.label, href: t.href, current: on ? 'page' : 'false', bg: on ? 'var(--fill)' : 'transparent', color: on ? 'var(--tint)' : 'var(--label)' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Siri: one sentence</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--wallpaper)">
+<div style="padding: 64px 12px 0; display: flex; flex-direction: column">
+<div style="margin: 0 12px; display: flex; flex-direction: column; gap: 4px; color: var(--on-tint)">
+<p class="t-foot">Spoken to Siri</p>
+<p class="t-body">“Add a task in Ticked for 3pm tomorrow to send email to manager to get the approval of deployment”</p>
+</div>
+
+<p class="t-head" style="margin: 28px 12px 0; color: var(--on-tint)">Added to Ticked.</p>
+
+<div style="margin-top: 12px; padding: 16px; border-radius: 28px; background: var(--glass); display: flex; flex-direction: column">
+<span style="height: 24px; display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 5px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="check" size="12" weight="3.4" hint-size="12px,12px"></dc-import></span>
+<span class="t-foot" style="color: var(--label2)">Ticked</span>
+</span>
+<div style="margin-top: 12px"><dc-import name="Tasks" view="siri" theme="{{theme}}" hint-size="334px,72px"></dc-import></div>
+<a href="{{main}}" class="t-head" style="margin-top: 16px; height: 50px; border-radius: 25px; background: var(--fill); display: flex; align-items: center; justify-content: center">Done</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    return { theme: theme, main: 'Main' + (theme === 'dark' ? 'Dark' : '') + '.dc.html' };
+  }
+}
+</script>
+</body>
+</html>

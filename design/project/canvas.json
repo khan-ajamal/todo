@@ -1,0 +1,756 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T10:00:00Z"
+ },
+ "title": "Ticked",
+ "launch": {
+  "view": "canvas",
+  "page": "light"
+ },
+ "pages": [
+  {
+   "id": "light",
+   "name": "Light"
+  },
+  {
+   "id": "dark",
+   "name": "Dark"
+  },
+  {
+   "id": "parts",
+   "name": "Parts"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "01 Today",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemQuickAdd.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "02 Quick-add",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemUpcoming.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03 Upcoming",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemLists.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "04 Lists",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemList.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05 Work list, sort menu open",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemTaskDetail.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "06 Task detail",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemLocation.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07 Location reminder",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemSearch.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "08 Search",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemCompleted.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "09 Completed",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemUndo.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "10 Task deleted, Undo",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemSettings.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "11 Settings",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemWidgetGuide.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "12 Add Widgets (from Settings)",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemNewList.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "13 New list",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemShare.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "14 Share sheet",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemFocusFilter.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "15 Focus filter",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemWelcome.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "16 Welcome",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemWelcomeNotify.dc.html": {
+   "x": 470,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "17 First reminder: notifications",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemNotification.dc.html": {
+   "x": 940,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "18 Reminder notification",
+   "radius": 40,
+   "page": "light"
+  },
+  "SystemSiri.dc.html": {
+   "x": 1410,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "19 Siri: one sentence",
+   "radius": 40,
+   "page": "light"
+  },
+  "SystemTodayHindi.dc.html": {
+   "x": 1880,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "20 Today in Hindi",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemQuickAddHindi.dc.html": {
+   "x": 2350,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "21 Quick-add, romanised Hindi",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemWidgetConfig.dc.html": {
+   "x": 2820,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "22 Widget: choose a list",
+   "radius": 40,
+   "page": "light"
+  },
+  "SystemWidgets.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 848,
+   "h": 900,
+   "title": "23 Widgets: Home Screen, Lock Screen, Control Centre",
+   "radius": 24,
+   "page": "light"
+  },
+  "DuoOuterToday.dc.html": {
+   "x": 0,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "24 Duo closed: Today",
+   "radius": 56,
+   "page": "light",
+   "is_interactive": true
+  },
+  "DuoOuterQuickAdd.dc.html": {
+   "x": 546,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "25 Duo closed: quick-add",
+   "radius": 56,
+   "page": "light",
+   "is_interactive": true
+  },
+  "DuoOuterDetail.dc.html": {
+   "x": 1092,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "26 Duo closed: task detail",
+   "radius": 56,
+   "page": "light",
+   "is_interactive": true
+  },
+  "DuoInnerToday.dc.html": {
+   "x": 1638,
+   "y": 4316,
+   "w": 951,
+   "h": 669,
+   "title": "27 Duo open: Today and task side by side",
+   "radius": 48,
+   "page": "light",
+   "is_interactive": true
+  },
+  "DuoInnerFolded.dc.html": {
+   "x": 2669,
+   "y": 4316,
+   "w": 951,
+   "h": 669,
+   "title": "28 Duo partly folded: panes either side of the fold",
+   "radius": 48,
+   "page": "light"
+  },
+  "DuoInnerPortraitLists.dc.html": {
+   "x": 3700,
+   "y": 4316,
+   "w": 669,
+   "h": 951,
+   "title": "29 Duo open, portrait: lists and tasks",
+   "radius": 48,
+   "page": "light",
+   "is_interactive": true
+  },
+  "MainDark.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "01 Today · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemQuickAddDark.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "02 Quick-add · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemUpcomingDark.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03 Upcoming · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemListsDark.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "04 Lists · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemListDark.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05 Work list, sort menu open · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemTaskDetailDark.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "06 Task detail · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemLocationDark.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07 Location reminder · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemSearchDark.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "08 Search · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemCompletedDark.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "09 Completed · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemUndoDark.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "10 Task deleted, Undo · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemSettingsDark.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "11 Settings · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemWidgetGuideDark.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "12 Add Widgets (from Settings) · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemNewListDark.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "13 New list · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemShareDark.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "14 Share sheet · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemFocusFilterDark.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "15 Focus filter · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemWelcomeDark.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "16 Welcome · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemWelcomeNotifyDark.dc.html": {
+   "x": 470,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "17 First reminder: notifications · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemNotificationDark.dc.html": {
+   "x": 940,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "18 Reminder notification · Dark",
+   "radius": 40,
+   "page": "dark"
+  },
+  "SystemSiriDark.dc.html": {
+   "x": 1410,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "19 Siri: one sentence · Dark",
+   "radius": 40,
+   "page": "dark"
+  },
+  "SystemTodayHindiDark.dc.html": {
+   "x": 1880,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "20 Today in Hindi · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemQuickAddHindiDark.dc.html": {
+   "x": 2350,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "21 Quick-add, romanised Hindi · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemWidgetConfigDark.dc.html": {
+   "x": 2820,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "22 Widget: choose a list · Dark",
+   "radius": 40,
+   "page": "dark"
+  },
+  "SystemWidgetsDark.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 848,
+   "h": 900,
+   "title": "23 Widgets: Home Screen, Lock Screen, Control Centre · Dark",
+   "radius": 24,
+   "page": "dark"
+  },
+  "DuoOuterTodayDark.dc.html": {
+   "x": 0,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "24 Duo closed: Today · Dark",
+   "radius": 56,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "DuoOuterQuickAddDark.dc.html": {
+   "x": 546,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "25 Duo closed: quick-add · Dark",
+   "radius": 56,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "DuoOuterDetailDark.dc.html": {
+   "x": 1092,
+   "y": 4316,
+   "w": 466,
+   "h": 678,
+   "title": "26 Duo closed: task detail · Dark",
+   "radius": 56,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "DuoInnerTodayDark.dc.html": {
+   "x": 1638,
+   "y": 4316,
+   "w": 951,
+   "h": 669,
+   "title": "27 Duo open: Today and task side by side · Dark",
+   "radius": 48,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "DuoInnerFoldedDark.dc.html": {
+   "x": 2669,
+   "y": 4316,
+   "w": 951,
+   "h": 669,
+   "title": "28 Duo partly folded: panes either side of the fold · Dark",
+   "radius": 48,
+   "page": "dark"
+  },
+  "DuoInnerPortraitListsDark.dc.html": {
+   "x": 3700,
+   "y": 4316,
+   "w": 669,
+   "h": 951,
+   "title": "29 Duo open, portrait: lists and tasks · Dark",
+   "radius": 48,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "Tasks.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 358,
+   "h": 1200,
+   "title": "Tasks: the one sample data set",
+   "page": "parts"
+  },
+  "TaskRow.dc.html": {
+   "x": 438,
+   "y": 0,
+   "w": 358,
+   "h": 82,
+   "title": "Task row",
+   "page": "parts"
+  },
+  "TabBar.dc.html": {
+   "x": 876,
+   "y": 0,
+   "w": 358,
+   "h": 62,
+   "title": "Tab bar",
+   "page": "parts"
+  },
+  "NewTaskBar.dc.html": {
+   "x": 1314,
+   "y": 0,
+   "w": 358,
+   "h": 48,
+   "title": "New Task bar",
+   "page": "parts"
+  },
+  "BarButton.dc.html": {
+   "x": 1752,
+   "y": 0,
+   "w": 44,
+   "h": 44,
+   "title": "Bar button",
+   "page": "parts"
+  },
+  "Icon.dc.html": {
+   "x": 1876,
+   "y": 0,
+   "w": 40,
+   "h": 40,
+   "title": "Icon",
+   "page": "parts"
+  },
+  "DuoRail.dc.html": {
+   "x": 1996,
+   "y": 0,
+   "w": 48,
+   "h": 622,
+   "title": "Duo side column",
+   "page": "parts"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "SystemQuickAdd.dc.html",
+  "SystemUpcoming.dc.html",
+  "SystemLists.dc.html",
+  "SystemList.dc.html",
+  "SystemTaskDetail.dc.html",
+  "SystemLocation.dc.html",
+  "SystemSearch.dc.html",
+  "SystemCompleted.dc.html",
+  "SystemUndo.dc.html",
+  "SystemSettings.dc.html",
+  "SystemWidgetGuide.dc.html",
+  "SystemNewList.dc.html",
+  "SystemShare.dc.html",
+  "SystemFocusFilter.dc.html",
+  "SystemWelcome.dc.html",
+  "SystemWelcomeNotify.dc.html",
+  "SystemNotification.dc.html",
+  "SystemSiri.dc.html",
+  "SystemTodayHindi.dc.html",
+  "SystemQuickAddHindi.dc.html",
+  "SystemWidgetConfig.dc.html",
+  "SystemWidgets.dc.html",
+  "DuoOuterToday.dc.html",
+  "DuoOuterQuickAdd.dc.html",
+  "DuoOuterDetail.dc.html",
+  "DuoInnerToday.dc.html",
+  "DuoInnerFolded.dc.html",
+  "DuoInnerPortraitLists.dc.html",
+  "MainDark.dc.html",
+  "SystemQuickAddDark.dc.html",
+  "SystemUpcomingDark.dc.html",
+  "SystemListsDark.dc.html",
+  "SystemListDark.dc.html",
+  "SystemTaskDetailDark.dc.html",
+  "SystemLocationDark.dc.html",
+  "SystemSearchDark.dc.html",
+  "SystemCompletedDark.dc.html",
+  "SystemUndoDark.dc.html",
+  "SystemSettingsDark.dc.html",
+  "SystemWidgetGuideDark.dc.html",
+  "SystemNewListDark.dc.html",
+  "SystemShareDark.dc.html",
+  "SystemFocusFilterDark.dc.html",
+  "SystemWelcomeDark.dc.html",
+  "SystemWelcomeNotifyDark.dc.html",
+  "SystemNotificationDark.dc.html",
+  "SystemSiriDark.dc.html",
+  "SystemTodayHindiDark.dc.html",
+  "SystemQuickAddHindiDark.dc.html",
+  "SystemWidgetConfigDark.dc.html",
+  "SystemWidgetsDark.dc.html",
+  "DuoOuterTodayDark.dc.html",
+  "DuoOuterQuickAddDark.dc.html",
+  "DuoOuterDetailDark.dc.html",
+  "DuoInnerTodayDark.dc.html",
+  "DuoInnerFoldedDark.dc.html",
+  "DuoInnerPortraitListsDark.dc.html",
+  "Tasks.dc.html",
+  "TaskRow.dc.html",
+  "TabBar.dc.html",
+  "NewTaskBar.dc.html",
+  "BarButton.dc.html",
+  "Icon.dc.html",
+  "DuoRail.dc.html"
+ ],
+ "notes": {
+  "hlight": {
+   "x": 0,
+   "y": -300,
+   "text": "Ticked on iPhone · Light Mode",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light"
+  },
+  "hduolight": {
+   "x": 0,
+   "y": 4016,
+   "text": "Ticked on iPhone Duo · Light Mode",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light"
+  },
+  "hdark": {
+   "x": 0,
+   "y": -300,
+   "text": "Ticked on iPhone · Dark Mode",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "dark"
+  },
+  "hduodark": {
+   "x": 0,
+   "y": 4016,
+   "text": "Ticked on iPhone Duo · Dark Mode",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "dark"
+  }
+ },
+ "designSystems": []
+}

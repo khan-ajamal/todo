@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duo open, portrait: lists and tasks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 669px; height: 951px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="position: absolute; left: 0; top: 0; width: 280px; box-sizing: border-box; padding: 56px 16px 0; display: flex; flex-direction: column">
+<div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
+<dc-import name="BarButton" icon="listPlus" label="New List" size="48" hint-size="48px,48px"></dc-import>
+</div>
+<h1 class="t-large" style="margin: 8px 4px 0">Lists</h1>
+<dc-import name="Tasks" view="sidebar" theme="{{theme}}" hint-size="248px,392px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 280px; top: 0; bottom: 0; width: 1px; background: var(--sep)"></div>
+<div style="position: absolute; left: 297px; right: 16px; top: 56px; display: flex; flex-direction: column">
+<div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
+<dc-import name="BarButton" icon="ellipsis" label="Sort and Options" size="48" hint-size="48px,48px"></dc-import>
+</div>
+<h1 class="t-large" style="margin: 8px 4px 0; color: var(--c-blue-ink)">Work</h1>
+<dc-import name="Tasks" view="list-work" detail="DuoInnerToday" theme="{{theme}}" hint-size="356px,524px"></dc-import>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 100px">
+<dc-import name="NewTaskBar" href="#" label="New Task in Work" hint-size="637px,48px"></dc-import>
+</div>
+<div style="position: absolute; left: 16px; bottom: 28px">
+<dc-import name="TabBar" selected="lists" width="637" theme="{{theme}}" hint-size="637px,62px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":669,"height":951}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+# Building Ticked design boards
+
+Ticked is an iOS 27 to-do app (iPhone and the folding iPhone Duo). The boards are
+`.dc.html` Design Component files in `design/project/`, shown on a claude.ai
+design canvas. They are mockups of an app that will be built in SwiftUI.
+Rule from the owner: follow Apple's Human Interface Guidelines for iOS 27 as
+closely as possible; pure system look (standard components, Liquid Glass,
+system type and symbols, one accent colour). No AI slop: no decoration without
+a job, no filler text, no counts nobody needs, no gradients, no emoji, no
+glows, no fake status bars or keyboards drawn as detail (a plain block labelled
+"System keyboard" is fine).
+
+Requirements: `docs/REQUIREMENTS.md` (read it). Format reference: the
+`.dc.html` rules are shown by the existing files; the key ones are below.
+
+## How a board is built
+
+Look at `project/Main.dc.html` first. Every screen follows it.
+
+- One light board per screen, `<Name>.dc.html`. Its dark twin
+  `<Name>Dark.dc.html` already exists and is one line:
+  `<dc-import name="<Name>" theme="dark">`. Do not edit dark twins.
+- Head: `<script src="./support.js"></script>` exactly, then
+  `<link rel="stylesheet" href="ticked.css">`. Helmet: the Inter Google Fonts
+  link (as in Main) and `<style>body{margin:0}</style>`.
+- Root: `<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">`.
+  The script reads `theme = this.props.theme ?? 'light'` and declares
+  `"theme"` in `data-props` as an enum light/dark, plus `$preview`.
+- Links between boards depend on the theme: compute them in `renderVals()`
+  as `'SystemX' + (dark ? 'Dark' : '') + '.dc.html'` and bind
+  `href="{{...}}"`. Pass `theme="{{theme}}"` to every part that contains links
+  (Tasks, TabBar).
+- Colours: ONLY `var(--token)` from `project/ticked.css`. Never a hex,
+  `rgb()` or `rgba()` in a board or part. If a token is missing, do not
+  invent a colour: report it.
+- Text styles: use the classes in ticked.css (`t-large`, `t-title1`,
+  `t-title2`, `t-head`, `t-body`, `t-sub`, `t-sub-b`, `t-foot`, `t-cap`,
+  `t-tab`). No other font sizes.
+- Copy is literal text in the markup (people retype it on the canvas), except
+  data that comes from the shared parts.
+- Real controls: `<a href>` or `<button>`, `aria-label` on icon-only
+  controls, decorative SVG `aria-hidden="true"`. Hit targets at least 44 x 44.
+- Layout with flex or grid plus `gap`.
+
+## Shared parts (use them, do not copy them)
+
+- `Icon`: `<dc-import name="Icon" icon="plus" size="22" weight="2" hint-size="22px,22px"></dc-import>`.
+  Colour comes from the parent's CSS `color` (set `color: var(--tint)` on the
+  parent). Glyph names are listed in `Icon.dc.html` (`data-props` options and
+  the `S` and `F` tables). Icon sizes: 22 for toolbar and form glyphs,
+  17 inside 30 px tiles (weight 2.4), 24 in the tab bar. If you need a glyph
+  that is missing, add ONE line to the `S` table and the options list with
+  the Edit tool (re-read the file if the edit fails: others may add glyphs
+  too). Never draw an inline icon in a board.
+- `Tasks`: the ONE sample data set. Every task, list, count, date and the
+  task detail form come from it: `<dc-import name="Tasks" view="today" theme="{{theme}}" hint-size="358px,520px">`.
+  Views: today, upcoming, list-work, completed, search-demo, lists, sidebar,
+  detail, notify, siri. Props: `lang="hi"`, `select="t4"` (selected row),
+  `hide="t15"` (row removed), `surface="sheet"` (cards on a sheet).
+  Never type a task, count or date into a board that Tasks can show. If a
+  screen needs something Tasks cannot show, report it rather than typing it.
+- `TaskRow`: one task row (used by Tasks).
+- `TabBar`: `<dc-import name="TabBar" selected="today" theme="{{theme}}" hint-size="358px,62px">`,
+  placed `position: absolute; left: 16px; bottom: 28px`. `collapsed="{{true}}"`
+  gives only the Back to Today circle (Search screen). `lang="hi"`.
+- `NewTaskBar`: placed `position: absolute; left: 16px; right: 16px; bottom: 100px`.
+  Props `href`, `label`, `undoText` (shows the Undo state instead).
+- `BarButton`: round glass toolbar button, `icon`, `label`, `href`,
+  `prominent` (accent fill), `size` (44 phone, 48 Duo).
+
+## Copy and behaviour rules (decided)
+
+- British English: colour, Customise, Control Centre, mum.
+- Title Case for buttons, menu items, row actions, chips, section headers and
+  toolbar `aria-label`s ("Due Today", "My Lists", "Add Date", "New Task").
+  Sentence case for headlines, footers, descriptions and placeholders.
+- Sheets: dismiss is an X in a glass circle on the leading side, labelled
+  Cancel when there is a confirm button, Close when there is none. Confirm is
+  a checkmark in an accent circle on the trailing side. Never a text button
+  that says Close or Back.
+- Tasks save as they change (T7). Task detail, Location and Add Widgets are
+  pushed pages: a back chevron in a glass circle on the leading side
+  (`aria-label` = the previous page's title), a centred title, no Save, no
+  Cancel. Only creating a task (quick-add, share sheet) has an Add button.
+- One verb: "Mark as Done". Time is 24-hour ("09:30") in English. Relative
+  days: Yesterday, Today, Tomorrow; otherwise "Fri 11 Dec".
+- No count subtitles under titles (Today's "Thursday 10 December · 4
+  remaining" is the one exception). No footers that describe the design.
+- Undo after delete takes the New Task bar's place and stays until the next
+  action (C3).
+- Lock Screen widgets: three kinds only (no quick-add "+" widget, W5).
+- Settings has no Language row.
+- The Today tab symbol is the calendar with the day number (`tabToday`).
+- Hindi: dates and times as a Hindi iPhone shows them (12-hour, "5:00 pm");
+  "Overdue" is "अतिदेय"; nukta used consistently ("ख़रीदें", "बाक़ी").
+- Do not draw a status bar on phone boards (the Duo boards keep their time and
+  status glyph in the side column: that is what they demonstrate).
+
+## Sample data (all of it lives in Tasks; this is for reference)
+
+Today is Thursday 10 December 2026. Lists: Inbox (graphite, tray) 3, Work
+(blue, briefcase) 7, Personal (green, person) 6, Home (orange, house) 5,
+Reading (indigo, book) 2, All 23. Completed tasks are kept Forever by default.
+Timed reminder notification: title "Prepare slides for Friday demo",
+subtitle "14:00 · Work", body "Cover the widget flow and the Siri demo".
+Morning summary at 08:00: title "Due Today", body "Buy groceries. 1 overdue:
+Renew car insurance." Siri creates "Send email to manager", note "Get the
+approval of deployment", Tomorrow, 15:00, Inbox.
+
+## Checking your work
+
+Run `python3 tools/lint.py` from `design/`. It must show no problem for your
+files (other people's unfinished files will still be listed; ignore those).
+Then read each board top to bottom as a browser would and add up heights
+against the 844 px frame: nothing may overflow, collide, or be cut off, and
+every `{{hole}}` must come from `renderVals()`. You cannot see the canvas;
+the lead will check every board in the real viewer and send fixes back.
+Do not publish anything and do not edit `canvas.json`.
+
+Return: per board, what you built and which findings you applied; anything you
+could not do, and why; any token, glyph or Tasks view you needed and did not
+have.

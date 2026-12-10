@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duo open: Today and task side by side</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 951px; height: 669px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="position: absolute; left: 0; top: 0; width: 340px; box-sizing: border-box; padding: 16px 16px 0; display: flex; flex-direction: column">
+<div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
+<dc-import name="BarButton" icon="ellipsis" label="More" size="48" hint-size="48px,48px"></dc-import>
+</div>
+<h1 class="t-large" style="margin: 8px 4px 0">Today</h1>
+<p class="t-sub" style="margin: 0 4px; color: var(--label2)">Thursday 10 December · 4 remaining</p>
+<dc-import name="Tasks" view="today" select="t4" detail="DuoInnerToday" theme="{{theme}}" hint-size="308px,484px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 340px; top: 0; bottom: 0; width: 1px; background: var(--sep)"></div>
+<div style="position: absolute; left: 365px; right: 84px; top: 36px; display: flex; flex-direction: column">
+<dc-import name="Tasks" view="detail" theme="{{theme}}" hint-size="502px,720px"></dc-import>
+</div>
+<div style="position: absolute; right: 20px; top: 19px">
+<dc-import name="DuoRail" camera="{{false}}" items="{{railItems}}" selected="today" theme="{{theme}}" top="26" hint-size="48px,622px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":951,"height":669}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    return { theme: theme, railItems: [{ icon: 'plus', label: 'New Task', href: '#' }] };
+  }
+}
+</script>
+</body>
+</html>

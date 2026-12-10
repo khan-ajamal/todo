@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turn on reminders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="padding: 72px 16px 0; display: flex; flex-direction: column">
+
+<div role="img" aria-label="Two example notifications: a reminder for a timed task, and the morning summary" style="padding: 16px; border-radius: 28px; background: var(--wallpaper); display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 12px 14px; border-radius: 20px; background: var(--glass); display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 38px; height: 38px; flex: none; border-radius: 9.5px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="check" size="22" weight="3" hint-size="22px,22px"></dc-import></span>
+<div style="flex: 1; min-width: 0"><dc-import name="Tasks" view="notify" theme="{{theme}}" hint-size="220px,84px"></dc-import></div>
+<span class="t-foot" style="flex: none; color: var(--label2)">now</span>
+</div>
+<div style="padding: 12px 14px; border-radius: 20px; background: var(--glass); display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 38px; height: 38px; flex: none; border-radius: 9.5px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="check" size="22" weight="3" hint-size="22px,22px"></dc-import></span>
+<div style="flex: 1; min-width: 0"><dc-import name="Tasks" view="summary" hide="t1" theme="{{theme}}" hint-size="220px,42px"></dc-import></div>
+<span class="t-foot" style="flex: none; color: var(--label2)">now</span>
+</div>
+</div>
+
+<h1 class="t-title1" style="margin: 28px 4px 0">Turn On Reminders</h1>
+<p class="t-body" style="margin: 8px 4px 0; color: var(--label2)">Your task is saved. Ticked can remind you when a timed task is due, and send one morning summary for tasks without a time.</p>
+</div>
+
+<p class="t-foot" style="position: absolute; left: 24px; right: 24px; bottom: 112px; text-align: center; color: var(--label2)">iOS asks for permission next. You can change this later in the Settings app.</p>
+<a href="{{main}}" class="t-head" style="position: absolute; left: 16px; right: 16px; bottom: 48px; height: 50px; border-radius: 25px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    return { theme: theme, main: 'Main' + (theme === 'dark' ? 'Dark' : '') + '.dc.html' };
+  }
+}
+</script>
+</body>
+</html>

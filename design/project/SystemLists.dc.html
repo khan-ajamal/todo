@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lists</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="padding: 56px 16px 0; display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center; gap: 8px"><span style="width: 44px"></span><span style="flex: 1"></span><dc-import name="BarButton" icon="listPlus" label="New List" href="{{newList}}" hint-size="44px,44px"></dc-import></div>
+<h1 class="t-large" style="margin: 8px 4px 0;">Lists</h1>
+<div style="height: 20px"></div>
+<dc-import name="Tasks" view="lists" theme="{{theme}}" hint-size="358px,560px"></dc-import>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 100px">
+<dc-import name="NewTaskBar" href="{{quickAdd}}" hint-size="358px,48px"></dc-import>
+</div>
+<div style="position: absolute; left: 16px; bottom: 28px">
+<dc-import name="TabBar" selected="lists" theme="{{theme}}" hint-size="358px,62px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    var dk = theme === 'dark' ? 'Dark' : '';
+    return { theme: theme, quickAdd: 'SystemQuickAdd' + dk + '.dc.html', newList: 'SystemNewList' + dk + '.dc.html',  };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duo closed: task detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 466px; height: 678px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="position: absolute; left: 16px; top: 28px; width: 374px; display: flex; flex-direction: column">
+<dc-import name="Tasks" view="detail" theme="{{theme}}" hint-size="374px,760px"></dc-import>
+</div>
+<div style="position: absolute; right: 20px; top: 28px">
+<dc-import name="DuoRail" camera="{{true}}" items="{{railItems}}" selected="today" theme="{{theme}}" top="0" hint-size="48px,622px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":466,"height":678}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    var dk = theme === 'dark' ? 'Dark' : '';
+    return {
+      theme: theme,
+      railItems: [{ icon: 'chevronLeft', label: 'Today', href: 'DuoOuterToday' + dk + '.dc.html' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

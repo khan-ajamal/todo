@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="padding: 92px 24px 0; display: flex; flex-direction: column">
+<span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 22px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="check" size="52" weight="3" hint-size="52px,52px"></dc-import></span>
+<h1 class="t-large" style="margin-top: 24px">Welcome to Ticked</h1>
+
+<ul style="margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px">
+<li style="display: flex; gap: 16px; align-items: flex-start">
+<span aria-hidden="true" style="color: var(--tint); display: flex"><dc-import name="Icon" icon="textLine" size="28" weight="2" hint-size="28px,28px"></dc-import></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="t-head">Add tasks in one line</span>
+<span class="t-sub" style="color: var(--label2)">Type “call dentist tomorrow 3pm” and the date sets itself. English and Hindi both work.</span>
+</span>
+</li>
+<li style="display: flex; gap: 16px; align-items: flex-start">
+<span aria-hidden="true" style="color: var(--tint); display: flex"><dc-import name="Icon" icon="widgets" size="28" weight="2" hint-size="28px,28px"></dc-import></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="t-head">Widgets</span>
+<span class="t-sub" style="color: var(--label2)">Tick off tasks on the Home Screen. Add a task from the Lock Screen or Control Centre.</span>
+</span>
+</li>
+<li style="display: flex; gap: 16px; align-items: flex-start">
+<span aria-hidden="true" style="color: var(--tint); display: flex"><dc-import name="Icon" icon="cloud" size="28" weight="2" hint-size="28px,28px"></dc-import></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="t-head">Synced with iCloud</span>
+<span class="t-sub" style="color: var(--label2)">Tasks stay on your iPhone and in your own iCloud. No account to create.</span>
+</span>
+</li>
+</ul>
+</div>
+
+<p class="t-foot" style="position: absolute; left: 24px; right: 24px; bottom: 112px; text-align: center; color: var(--label2)">Ticked collects anonymous usage and crash data to improve the app. It never includes your tasks. You can turn this off in Ticked Settings.</p>
+<a href="{{main}}" class="t-head" style="position: absolute; left: 16px; right: 16px; bottom: 48px; height: 50px; border-radius: 25px; background: var(--tint-fill); color: var(--on-tint); display: flex; align-items: center; justify-content: center">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    return { theme: theme, main: 'Main' + (theme === 'dark' ? 'Dark' : '') + '.dc.html' };
+  }
+}
+</script>
+</body>
+</html>

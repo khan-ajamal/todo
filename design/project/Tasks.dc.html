@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks (sample data)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="tkp" style="display: flex; flex-direction: column">
+
+<sc-if value="{{isGroups}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<sc-if value="{{g.hasHeader}}" hint-placeholder-val="{{ true }}"><h2 class="t-sub-b" style="margin: 20px 16px 8px; color: {{g.headerColor}}">{{g.header}}</h2></sc-if>
+<div style="background: {{surface}}; border-radius: 24px; overflow: hidden; margin-top: {{g.top}}">
+<sc-for list="{{g.rows}}" as="row" hint-placeholder-count="3"><dc-import name="TaskRow" task="{{row}}" hint-size="100%,60px"></dc-import></sc-for>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isLists}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{listGroups}}" as="g" hint-placeholder-count="3">
+<sc-if value="{{g.hasHeader}}" hint-placeholder-val="{{ false }}"><h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">{{g.header}}</h2></sc-if>
+<div style="background: {{surface}}; border-radius: 24px; overflow: hidden; margin-top: {{g.top}}">
+<sc-for list="{{g.rows}}" as="l" hint-placeholder-count="3">
+<a href="{{l.href}}" style="display: flex; align-items: center; gap: 12px; height: 52px; padding-left: 16px; margin: {{l.outer}}; border-radius: {{l.radius}}; background: {{l.bg}}">
+<span style="width: 30px; height: 30px; border-radius: 15px; flex: none; background: {{l.color}}; color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{l.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
+<span style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding-right: 16px; border-bottom: 1px solid {{l.divider}}">
+<span class="t-body" style="flex: 1">{{l.name}}</span>
+<span class="t-body" style="color: var(--label2)">{{l.count}}</span>
+<sc-if value="{{l.chevron}}" hint-placeholder-val="{{ true }}"><span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="chevronRight" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div style="background: {{surface}}; border-radius: 24px; display: flex; align-items: flex-start; gap: 4px; padding: 12px 16px 14px 0">
+<button aria-label="Mark as Done: {{d.title}}" style="width: 52px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--ring)"></span></button>
+<div style="flex: 1; min-width: 0; padding-top: 9px">
+<div class="t-title2">{{d.title}}</div>
+<div class="t-body" style="margin-top: 4px; color: var(--label2)">{{d.note}}</div>
+</div>
+</div>
+<sc-for list="{{d.cards}}" as="card" hint-placeholder-count="2">
+<div style="margin-top: 20px; background: {{surface}}; border-radius: 24px; overflow: hidden">
+<sc-for list="{{card}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}" style="display: flex; align-items: center; gap: 12px; height: 52px; padding-left: 16px">
+<span style="color: var(--label2); display: flex"><dc-import name="Icon" icon="{{r.icon}}" size="22" hint-size="22px,22px"></dc-import></span>
+<span style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 6px; padding-right: 16px; border-bottom: 1px solid {{r.divider}}">
+<span class="t-body" style="flex: 1">{{r.label}}</span>
+<span class="t-body" style="color: var(--label2)">{{r.value}}</span>
+<sc-if value="{{r.hasAccessory}}" hint-placeholder-val="{{ true }}"><span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="{{r.accessory}}" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+</sc-for>
+<h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Subtasks · {{d.subDone}} of {{d.subTotal}}</h2>
+<div style="background: {{surface}}; border-radius: 24px; overflow: hidden">
+<sc-for list="{{d.subs}}" as="s" hint-placeholder-count="2"><dc-import name="TaskRow" task="{{s}}" hint-size="100%,52px"></dc-import></sc-for>
+<button style="width: 100%; height: 52px; display: flex; align-items: center; color: var(--tint)"><span style="width: 52px; display: flex; justify-content: center"><dc-import name="Icon" icon="plus" size="20" hint-size="20px,20px"></dc-import></span><span class="t-body">Add Subtask</span></button>
+</div>
+<div style="margin-top: 20px; background: {{surface}}; border-radius: 24px; overflow: hidden">
+<button class="t-body" style="width: 100%; height: 52px; padding: 0 16px; text-align: left; color: var(--red)">Delete Task</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div class="t-head">{{m.title}}</div>
+<div class="t-sub">{{m.body}}</div>
+</sc-if>
+
+<sc-if value="{{isNotify}}" hint-placeholder-val="{{ false }}">
+<div class="t-head">{{n.title}}</div>
+<div class="t-sub">{{n.subtitle}}</div>
+<div class="t-sub">{{n.body}}</div>
+</sc-if>
+
+<sc-if value="{{isSiri}}" hint-placeholder-val="{{ false }}">
+<div class="t-head">{{s.title}}</div>
+<div class="t-sub" style="margin-top: 2px; color: var(--label2)">{{s.note}}</div>
+<div class="t-sub" style="margin-top: 2px; color: var(--label2); display: flex; align-items: center; gap: 6px">{{s.when}}<span aria-hidden="true">·</span><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{s.listColor}}"></span>{{s.listName}}</div>
+</sc-if>
+
+<sc-if value="{{isWSmall}}" hint-placeholder-val="{{ false }}">
+<div style="width: 158px; height: 158px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; color: {{w.ink}}">
+<div style="height: 34px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
+<span class="t-title1">{{w.count}}</span>
+</div>
+<div class="t-sub-b" style="color: {{w.nameColor}}">{{w.name}}</div>
+<sc-for list="{{w.rows}}" as="r" hint-placeholder-count="3">
+<div style="height: 24px; display: flex; align-items: center">
+<button aria-label="Mark as Done: {{r.title}}" style="width: 40px; height: 24px; margin-left: -16px; padding-left: 16px; box-sizing: border-box; flex: none; display: flex; align-items: center"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; border: 1.5px solid {{w.ring}}"></span></button>
+<a href="{{mainHref}}" aria-label="Open {{r.title}}" class="t-foot" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isWMedium}}" hint-placeholder-val="{{ false }}">
+<div style="width: 338px; height: 158px; box-sizing: border-box; padding: 16px; display: flex; gap: 14px">
+<div style="width: 88px; flex: none; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column">
+<div style="height: 34px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
+<span class="t-title1">{{w.count}}</span>
+</div>
+<div class="t-sub-b" style="color: {{w.nameColor}}">{{w.name}}</div>
+<sc-if value="{{w.hasOverdue}}" hint-placeholder-val="{{ true }}"><div class="t-cap" style="color: var(--red)">{{w.overdue}}</div></sc-if>
+</div>
+<a href="{{quickAddHref}}" aria-label="New Task" style="width: 44px; height: 44px; margin: 0 0 -4px -4px; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="20" weight="2" hint-size="20px,20px"></dc-import></span></a>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center">
+<sc-for list="{{w.rows}}" as="r" hint-placeholder-count="4">
+<div style="height: 31px; display: flex; align-items: center">
+<button aria-label="Mark as Done: {{r.title}}" style="width: 44px; height: 31px; margin-left: -13px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--ring)"></span></button>
+<a href="{{mainHref}}" aria-label="Open {{r.title}}" style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px">
+<span class="t-sub" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+<sc-if value="{{r.hasWhen}}" hint-placeholder-val="{{ true }}"><span class="t-foot" style="flex: none; color: {{r.whenColor}}">{{r.when}}</span></sc-if>
+</a>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWLarge}}" hint-placeholder-val="{{ false }}">
+<div style="width: 338px; height: 354px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column">
+<div style="height: 44px; display: flex; align-items: center; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; flex: none; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
+<span class="t-title2" style="flex: 1; color: {{w.nameColor}}">{{w.name}}</span>
+<span class="t-foot" style="color: var(--label2)">{{w.count}} remaining</span>
+<a href="{{quickAddHref}}" aria-label="New Task" style="width: 44px; height: 44px; margin-right: -4px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="20" weight="2" hint-size="20px,20px"></dc-import></span></a>
+</div>
+<sc-for list="{{w.sections}}" as="g" hint-placeholder-count="2">
+<div class="t-foot" style="margin-top: 8px; color: {{g.color}}">{{g.header}}</div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+<div style="min-height: 44px; display: flex; align-items: center">
+<button aria-label="Mark as Done: {{r.title}}" style="width: 44px; height: 44px; margin-left: -12px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--ring)"></span></button>
+<a href="{{mainHref}}" aria-label="Open {{r.title}}" style="flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="t-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><span class="t-foot" style="color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.note}}</span></sc-if>
+</span>
+<sc-if value="{{r.hasWhen}}" hint-placeholder-val="{{ true }}"><span class="t-foot" style="flex: none; color: {{r.whenColor}}">{{r.when}}</span></sc-if>
+</a>
+</div>
+</sc-for>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isWLockRect}}" hint-placeholder-val="{{ false }}">
+<a href="{{mainHref}}" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; color: var(--widget-ink)">
+<span class="t-cap" style="color: var(--widget-ink2)">Next · {{w.nextTime}}</span>
+<span class="t-sub-b" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.nextTitle}}</span>
+<span class="t-cap" style="color: var(--widget-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Then: {{w.thenTitle}}, {{w.thenTime}}</span>
+</a>
+</sc-if>
+
+<sc-if value="{{isWLockHidden}}" hint-placeholder-val="{{ false }}">
+<a href="{{mainHref}}" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; color: var(--widget-ink)">
+<span class="t-cap" style="color: var(--widget-ink2)">{{w.left}} tasks left today</span>
+<span aria-hidden="true" style="height: 20px; display: flex; align-items: center"><span style="width: 124px; height: 10px; border-radius: 5px; background: var(--widget-track)"></span></span>
+<span aria-hidden="true" style="height: 16px; display: flex; align-items: center"><span style="width: 76px; height: 8px; border-radius: 4px; background: var(--widget-track)"></span></span>
+</a>
+</sc-if>
+
+<sc-if value="{{isWLockRing}}" hint-placeholder-val="{{ false }}">
+<a href="{{mainHref}}" aria-label="{{w.done}} of {{w.total}} tasks done today" style="width: 72px; height: 72px; position: relative; display: block; color: var(--widget-ink)">
+<svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="36" cy="36" r="29" fill="none" stroke-width="6" style="stroke: var(--widget-track)"></circle><circle cx="36" cy="36" r="29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{w.dash}}"></circle></svg>
+<span class="t-head" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">{{w.done}}/{{w.total}}</span>
+</a>
+</sc-if>
+
+<sc-if value="{{isWLockInline}}" hint-placeholder-val="{{ false }}">
+<a href="{{mainHref}}" class="t-sub-b" style="width: 234px; height: 26px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--widget-ink)"><dc-import name="Icon" icon="checkCircle" size="16" weight="2.4" hint-size="16px,16px"></dc-import>{{w.left}} tasks left today</a>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","default":"today","options":["today","upcoming","list-work","completed","search-demo","lists","sidebar","detail","notify","siri","summary","w-small-today","w-small-work","w-medium-today","w-medium-work","w-large-today","w-lock-rect","w-lock-rect-hidden","w-lock-ring","w-lock-inline"]},"render":{"editor":"enum","default":"full","options":["full","clear","tinted"]},"lang":{"editor":"enum","default":"en","options":["en","hi"]},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"select":{"editor":"text","default":""},"detail":{"editor":"text","default":"SystemTaskDetail"},"hide":{"editor":"text","default":""},"surface":{"editor":"enum","default":"card","options":["card","sheet"]},"$preview":{"width":358,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // ---- The one sample data set. Today is Thursday 10 December 2026. ----
+    var LISTS = {
+      inbox:    { name: 'Inbox',    hi: 'इनबॉक्स', color: 'graphite', icon: 'tray' },
+      work:     { name: 'Work',     hi: 'काम',     color: 'blue',     icon: 'briefcase' },
+      personal: { name: 'Personal', hi: 'निजी',    color: 'green',    icon: 'person' },
+      home:     { name: 'Home',     hi: 'घर',      color: 'orange',   icon: 'house' },
+      reading:  { name: 'Reading',  hi: 'पढ़ाई',    color: 'indigo',   icon: 'book' }
+    };
+    var LIST_ORDER = ['work', 'personal', 'home', 'reading'];
+    // date: 'YYYY-MM-DD' or null; time: 'HH:MM' or null; prio: 0 none, 1 low, 2 medium, 3 high.
+    var T = [
+      { id: 't1', title: 'Renew car insurance', hi: 'कार का बीमा रिन्यू करें', list: 'personal', prio: 3, date: '2026-12-09' },
+      { id: 't2', title: 'Review login pull request', hi: 'लॉगिन पुल रिक्वेस्ट की समीक्षा करें', list: 'work', date: '2026-12-10', time: '09:30', done: true, doneOn: '2026-12-10' },
+      { id: 't3', title: 'Book dentist appointment', hi: 'डेंटिस्ट का अपॉइंटमेंट बुक करें', list: 'personal', date: '2026-12-10', time: '11:00', done: true, doneOn: '2026-12-10' },
+      { id: 't4', title: 'Prepare slides for Friday demo', hi: 'शुक्रवार के डेमो की स्लाइड बनाएँ', list: 'work', prio: 2, date: '2026-12-10', time: '14:00', note: 'Cover the widget flow and the Siri demo', hiNote: 'विजेट फ़्लो और Siri डेमो शामिल करें', subs: [{ t: 'Draft the outline', done: true }, { t: 'Add widget screenshots' }] },
+      { id: 't5', title: 'Buy groceries', hi: 'किराने का सामान ख़रीदें', list: 'home', date: '2026-12-10', subs: [{ t: 'Milk', done: true }, { t: 'Bread', done: true }, { t: 'Eggs' }, { t: 'Rice' }, { t: 'Coffee' }] },
+      { id: 't6', title: 'Call mum', hi: 'माँ को फ़ोन करें', list: 'personal', date: '2026-12-10', time: '20:00', repeat: 'Weekly', hiRepeat: 'हर हफ़्ते' },
+      { id: 't7', title: 'Friday demo run-through', list: 'work', prio: 3, date: '2026-12-11', time: '10:00' },
+      { id: 't8', title: 'Send email to manager', list: 'inbox', date: '2026-12-11', time: '15:00', note: 'Get the approval of deployment' },
+      { id: 't9', title: 'Water the plants', list: 'home', date: '2026-12-12', repeat: 'Weekly' },
+      { id: 't10', title: 'Submit expense report', list: 'work', prio: 1, date: '2026-12-14', time: '09:00' },
+      { id: 't11', title: 'Pick up parcel', list: 'personal', date: '2026-12-14', place: 'Arriving at Post Office' },
+      { id: 't12', title: 'Book team offsite venue', list: 'work', date: '2026-12-17', note: 'Pick a date after the demo' },
+      { id: 't13', title: 'Renew developer account', list: 'work', date: '2026-12-18' },
+      { id: 't14', title: 'Reply to design review', list: 'work' },
+      { id: 't15', title: 'Update sprint board', list: 'work' },
+      { id: 't16', title: 'Compare phone plans', list: 'inbox' },
+      { id: 't17', title: 'Reply to the landlord', list: 'inbox' },
+      { id: 't18', title: 'Fill in health check-up forms', list: 'personal' },
+      { id: 't19', title: 'Plan weekend trip', list: 'personal' },
+      { id: 't20', title: 'Renew passport', list: 'personal' },
+      { id: 't21', title: 'Fix the kitchen tap', list: 'home' },
+      { id: 't22', title: 'Pay electricity bill', list: 'home' },
+      { id: 't23', title: 'Change the bedsheets', list: 'home' },
+      { id: 't24', title: 'Finish chapter 4', list: 'reading' },
+      { id: 't25', title: 'Return library books', list: 'reading' },
+      { id: 'c1', title: 'Record demo video', list: 'work', time: '17:30', done: true, doneOn: '2026-12-08' },
+      { id: 'c2', title: 'Pay internet bill', list: 'home', done: true, doneOn: '2026-12-09' },
+      { id: 'c3', title: 'Send invoice', list: 'work', time: '11:00', done: true, doneOn: '2026-12-09' }
+    ];
+    var WORK_ORDER = ['t2', 't14', 't4', 't7', 't15', 't12', 't13', 't10'];
+    var TODAY = '2026-12-10';
+
+    // ---- Formatting ----
+    var props = this.props;
+    var view = props.view ?? 'today';
+    var hi = (props.lang ?? 'en') === 'hi';
+    var dark = (props.theme ?? 'light') === 'dark';
+    var hideId = props.hide || '';
+    var selectId = props.select || '';
+    var detailHref = (props.detail || 'SystemTaskDetail') + (dark ? 'Dark' : '') + '.dc.html';
+    var listHref = 'SystemList' + (dark ? 'Dark' : '') + '.dc.html';
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    function dayDiff(d) { return Math.round((Date.parse(d) - Date.parse(TODAY)) / 86400000); }
+    function shortDate(d) { var x = new Date(d + 'T12:00:00'); return DAYS[x.getDay()] + ' ' + x.getDate() + ' Dec'; }
+    function relDay(d) {
+      var n = dayDiff(d);
+      if (hi) return n === -1 || n === 1 ? 'कल' : n === 0 ? 'आज' : shortDate(d);
+      return n === -1 ? 'Yesterday' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDate(d);
+    }
+    function clock(t) {
+      if (!hi) return t;
+      var h = +t.slice(0, 2), m = t.slice(3);
+      return ((h % 12) || 12) + ':' + m + (h < 12 ? ' am' : ' pm');
+    }
+    function marks(p) { return p ? '!!!'.slice(0, p) + ' ' : ''; }
+    function subLabel(t) {
+      var done = t.subs.filter(function (s) { return s.done; }).length;
+      return hi ? t.subs.length + ' में से ' + done + ' उप-कार्य' : done + ' of ' + t.subs.length + ' subtasks';
+    }
+    // mode: 'time' (date is in the header), 'full' (relative day plus time), 'done' (completed list)
+    function row(t, mode, opts) {
+      var L = LISTS[t.list];
+      var when = '';
+      if (mode === 'time') when = t.time ? clock(t.time) : (t.date && dayDiff(t.date) < 0 ? relDay(t.date) : '');
+      else if (mode === 'full') when = t.date ? relDay(t.date) + (t.time ? ', ' + clock(t.time) : '') : '';
+      else if (mode === 'done') when = t.time ? clock(t.time) : '';
+      var extras = [];
+      if (t.subs) extras.push(subLabel(t));
+      if (t.repeat) extras.push(hi ? t.hiRepeat : t.repeat);
+      if (t.place) extras.push(t.place);
+      return {
+        id: t.id,
+        title: hi ? t.hi : t.title,
+        marks: marks(t.prio),
+        note: hi ? (t.hiNote || '') : (t.note || ''),
+        when: when,
+        whenRed: !t.done && t.date && dayDiff(t.date) < 0,
+        listName: opts.noList ? '' : (hi ? L.hi : L.name),
+        listColor: 'var(--c-' + L.color + ')',
+        extra: extras.join(' · '),
+        done: !!t.done,
+        href: detailHref,
+        selected: t.id === selectId
+      };
+    }
+    function finish(rows) { if (rows.length) rows[rows.length - 1].last = true; return rows; }
+    function byId(id) { return T.filter(function (t) { return t.id === id; })[0]; }
+    function open(t) { return !t.done && t.id !== hideId; }
+    function group(header, rows, red) {
+      return { header: header, hasHeader: !!header, headerColor: red ? 'var(--red)' : 'var(--label2)', rows: finish(rows), top: header ? '0' : '20px' };
+    }
+
+    // ---- Views ----
+    var groups = [];
+    if (view === 'today') {
+      var overdue = T.filter(function (t) { return open(t) && t.date && dayDiff(t.date) < 0; });
+      var due = T.filter(function (t) { return t.date === TODAY && t.id !== hideId; });
+      groups.push(group(hi ? 'अतिदेय' : 'Overdue', overdue.map(function (t) { return row(t, 'time', {}); }), true));
+      groups.push(group(hi ? 'आज के कार्य' : 'Due Today', due.map(function (t) { return row(t, 'time', {}); })));
+    } else if (view === 'upcoming') {
+      var dates = [];
+      T.forEach(function (t) { if (open(t) && t.date && dayDiff(t.date) >= 1 && dayDiff(t.date) <= 7 && dates.indexOf(t.date) < 0) dates.push(t.date); });
+      dates.sort();
+      dates.forEach(function (d) {
+        var head = dayDiff(d) === 1 ? 'Tomorrow · ' + shortDate(d) : shortDate(d);
+        groups.push(group(head, T.filter(function (t) { return open(t) && t.date === d; }).map(function (t) { return row(t, 'time', {}); })));
+      });
+      var later = T.filter(function (t) { return open(t) && t.date && dayDiff(t.date) > 7; });
+      if (later.length) groups.push(group('Later', later.map(function (t) { return row(t, 'full', {}); })));
+    } else if (view === 'list-work') {
+      groups.push(group('', WORK_ORDER.map(byId).filter(function (t) { return t.id !== hideId && (!t.done || t.doneOn === TODAY); }).map(function (t) { return row(t, 'full', { noList: true }); })));
+    } else if (view === 'completed') {
+      var days = [];
+      T.forEach(function (t) { if (t.done && t.doneOn < TODAY && days.indexOf(t.doneOn) < 0) days.push(t.doneOn); });
+      days.sort().reverse();
+      days.forEach(function (d) {
+        var head = dayDiff(d) === -1 ? 'Yesterday · ' + shortDate(d) : shortDate(d);
+        groups.push(group(head, T.filter(function (t) { return t.done && t.doneOn === d; }).map(function (t) { return row(t, 'done', {}); })));
+      });
+    } else if (view === 'search-demo') {
+      groups.push(group('', T.filter(function (t) {
+        return /demo/i.test(t.title) || /demo/i.test(t.note || '');
+      }).map(function (t) { return row(t, 'full', {}); })));
+    }
+
+    // Lists: counts come from the tasks above.
+    function count(id) { return T.filter(function (t) { return !t.done && (id === 'all' || t.list === id); }).length; }
+    var sidebar = view === 'sidebar';
+    function listRow(id, name, color, icon, last, selected) {
+      return {
+        name: name, count: String(id === 'completed' ? T.filter(function (t) { return t.done; }).length : count(id)),
+        color: 'var(--c-' + color + ')', icon: icon, href: listHref,
+        chevron: !sidebar, divider: (last || selected) ? 'transparent' : 'var(--sep)',
+        bg: selected ? 'var(--selected)' : 'transparent', radius: selected ? '12px' : '0', outer: selected ? '4px 8px' : '0'
+      };
+    }
+    var listGroups = [
+      { hasHeader: false, header: '', top: '0', rows: [listRow('inbox', 'Inbox', 'graphite', 'tray'), listRow('all', 'All', 'gold', 'stack', true)] },
+      { hasHeader: true, header: 'My Lists', top: '0', rows: LIST_ORDER.map(function (id, i) { var L = LISTS[id]; return listRow(id, L.name, L.color, L.icon, i === LIST_ORDER.length - 1, sidebar && id === 'work'); }) },
+      { hasHeader: false, header: '', top: '20px', rows: [listRow('completed', 'Completed', 'graphite', 'checkCircle', true)] }
+    ];
+
+    // Task detail for t4. Changes save as they are made, so there is no Save button.
+    var t4 = byId('t4');
+    var d = {
+      title: t4.title, note: t4.note,
+      cards: [
+        [
+          { icon: 'calendar', label: 'Date', value: 'Today', hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
+          { icon: 'clock', label: 'Time', value: '14:00', hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
+          { icon: 'repeat', label: 'Repeat', value: 'Never', hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
+          { icon: 'pin', label: 'Location', value: 'None', hasAccessory: true, accessory: 'chevronRight', divider: 'transparent', href: 'SystemLocation' + (dark ? 'Dark' : '') + '.dc.html' }
+        ],
+        [
+          { icon: 'priority', label: 'Priority', value: 'Medium', hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
+          { icon: 'briefcase', label: 'List', value: 'Work', hasAccessory: true, accessory: 'upDown', divider: 'transparent', href: '#' }
+        ]
+      ],
+      subDone: t4.subs.filter(function (s) { return s.done; }).length,
+      subTotal: t4.subs.length,
+      subs: t4.subs.map(function (s) { return { title: s.t, done: !!s.done, href: '#' }; })
+    };
+    var n = { title: t4.title, subtitle: t4.time + ' · ' + LISTS[t4.list].name, body: t4.note };
+    var t8 = byId('t8');
+    var s = { title: t8.title, note: t8.note, when: 'Tomorrow, ' + t8.time, listName: LISTS[t8.list].name, listColor: 'var(--c-' + LISTS[t8.list].color + ')' };
+
+    // ---- Widgets. Every task and count comes from T. Widgets are English only. ----
+    // render: 'full' (list colours) or 'clear' / 'tinted' (small widget only, content in one colour).
+    function isLate(t) { return !t.done && t.date && dayDiff(t.date) < 0; }
+    function wRow(t) {
+      var n = t.date ? dayDiff(t.date) : null;
+      var when = n === null ? '' : n === 0 ? (t.time || '') : relDay(t.date);
+      return { title: t.title, note: t.note || '', hasNote: !!t.note, when: when, hasWhen: !!when, whenColor: n !== null && n < 0 ? 'var(--red)' : 'var(--label2)' };
+    }
+    var lateOpen = T.filter(isLate);
+    var dueToday = T.filter(function (t) { return t.date === TODAY; });
+    var dueOpen = dueToday.filter(function (t) { return !t.done; });
+    var todayOpen = lateOpen.concat(dueOpen);
+    var timed = dueOpen.filter(function (t) { return t.time; }).sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    var workOpen = WORK_ORDER.map(byId).filter(function (t) { return !t.done; });
+    var isWork = /work$/.test(view);
+    var mono = (props.render ?? 'full') !== 'full';
+    var W = LISTS.work;
+    var wDone = dueToday.length - dueOpen.length, wTotal = lateOpen.length + dueToday.length;
+    var ringC = 2 * Math.PI * 29;
+    var w = {
+      name: isWork ? W.name : 'Today',
+      icon: isWork ? W.icon : 'tabToday',
+      count: String(isWork ? count('work') : todayOpen.length),
+      ink: mono ? 'var(--widget-ink)' : 'var(--label)',
+      ring: mono ? 'var(--widget-ink)' : 'var(--ring)',
+      badgeBg: mono ? 'var(--widget-chip)' : isWork ? 'var(--c-' + W.color + ')' : 'var(--tint-fill)',
+      badgeInk: mono ? 'var(--widget-ink)' : 'var(--on-tint)',
+      nameColor: mono ? 'var(--widget-ink)' : isWork ? 'var(--c-' + W.color + '-ink)' : 'var(--tint)',
+      overdue: lateOpen.length + ' overdue',
+      hasOverdue: !isWork && lateOpen.length > 0,
+      rows: (isWork ? workOpen : todayOpen).slice(0, view.indexOf('w-small') === 0 ? 3 : 4).map(wRow),
+      sections: [
+        { header: 'Overdue', color: 'var(--red)', rows: lateOpen.map(wRow) },
+        { header: 'Due Today', color: 'var(--label2)', rows: dueOpen.map(wRow) }
+      ].filter(function (g) { return g.rows.length; }),
+      left: todayOpen.length,
+      nextTitle: timed[0].title, nextTime: timed[0].time,
+      thenTitle: timed[1].title, thenTime: timed[1].time,
+      done: wDone, total: wTotal,
+      dash: (ringC * wDone / wTotal).toFixed(1) + ' ' + ringC.toFixed(1)
+    };
+
+    return {
+      isWSmall: view === 'w-small-today' || view === 'w-small-work',
+      isWMedium: view === 'w-medium-today' || view === 'w-medium-work',
+      isWLarge: view === 'w-large-today',
+      isWLockRect: view === 'w-lock-rect',
+      isWLockHidden: view === 'w-lock-rect-hidden',
+      isWLockRing: view === 'w-lock-ring',
+      isWLockInline: view === 'w-lock-inline',
+      w: w,
+      mainHref: 'Main' + (dark ? 'Dark' : '') + '.dc.html',
+      quickAddHref: 'SystemQuickAdd' + (dark ? 'Dark' : '') + '.dc.html',
+      isGroups: ['today', 'upcoming', 'list-work', 'completed', 'search-demo'].indexOf(view) >= 0,
+      isLists: view === 'lists' || sidebar,
+      isDetail: view === 'detail',
+      isSummary: view === 'summary',
+      m: (function () {
+        // Morning summary (R2): today's tasks with no time, then the overdue count.
+        var untimed = T.filter(function (t) { return open(t) && t.date === TODAY && !t.time; }).map(function (t) { return t.title; });
+        var late = T.filter(function (t) { return open(t) && t.date && dayDiff(t.date) < 0; });
+        var body = untimed.join(', ') + '.';
+        if (late.length) body += ' ' + late.length + ' overdue: ' + late.map(function (t) { return t.title; }).join(', ') + '.';
+        return { title: 'Due Today', body: body };
+      })(),
+      isNotify: view === 'notify',
+      isSiri: view === 'siri',
+      groups: groups,
+      listGroups: listGroups,
+      surface: (props.surface ?? 'card') === 'sheet' ? 'var(--sheet-card)' : 'var(--card)',
+      d: d, n: n, s: s
+    };
+  }
+}
+</script>
+</body>
+</html>

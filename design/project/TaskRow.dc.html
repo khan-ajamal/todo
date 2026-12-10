@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task row</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="tkp" style="display: flex; align-items: stretch; min-height: {{minH}}px; margin: {{outer}}; border-radius: {{radius}}; background: {{rowBg}}">
+<button aria-label="{{checkLabel}}" onClick="{{toggle}}" style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center">
+<span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 1.5px solid {{ring}}; background: {{fill}}; display: flex; align-items: center; justify-content: center; color: var(--on-tint)">
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</span>
+</button>
+<a href="{{href}}" style="flex: 1; min-width: 0; padding: 9px 16px 9px 0; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid {{divider}}">
+<div class="t-body" style="color: {{titleColor}}; text-decoration: {{deco}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: var(--tint); font-weight: 600">{{marks}}</span>{{title}}</div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><div class="t-sub" style="color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{note}}</div></sc-if>
+<sc-if value="{{hasMeta}}" hint-placeholder-val="{{ true }}"><div class="t-sub" style="color: var(--label2); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden">
+<sc-if value="{{hasWhen}}" hint-placeholder-val="{{ true }}"><span style="color: {{whenColor}}">{{when}}</span></sc-if>
+<sc-if value="{{hasBoth}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">·</span></sc-if>
+<sc-if value="{{hasList}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex: none; background: {{listColor}}"></span><span>{{listName}}</span></sc-if>
+<sc-if value="{{hasExtra}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true">·</span><span>{{extra}}</span></sc-if>
+</div></sc-if>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"task":{"editor":null},"$preview":{"width":358,"height":82}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var t = this.props.task || { title: 'Prepare slides for Friday demo', marks: '!! ', note: 'Cover the widget flow and the Siri demo', when: '14:00', listName: 'Work', listColor: 'var(--c-blue)', extra: '1 of 2 subtasks', href: 'SystemTaskDetail.dc.html' };
+    var done = (this.state && 'done' in this.state) ? this.state.done : !!t.done;
+    var hasWhen = !!t.when, hasList = !!t.listName;
+    var sel = !!t.selected;
+    return {
+      title: t.title,
+      marks: t.marks || '',
+      note: t.note || '',
+      hasNote: !!t.note,
+      when: t.when || '',
+      whenColor: t.whenRed && !done ? 'var(--red)' : 'var(--label2)',
+      hasWhen: hasWhen,
+      hasList: hasList,
+      hasBoth: hasWhen && hasList,
+      listName: t.listName || '',
+      listColor: t.listColor || 'var(--c-graphite)',
+      extra: t.extra || '',
+      hasExtra: !!t.extra,
+      hasMeta: hasWhen || hasList || !!t.extra,
+      minH: (hasWhen || hasList || t.extra || t.note) ? 60 : 52,
+      href: t.href || 'SystemTaskDetail.dc.html',
+      done: done,
+      ring: done ? 'var(--tint-fill)' : (sel ? 'var(--label2)' : 'var(--ring)'),
+      fill: done ? 'var(--tint-fill)' : 'transparent',
+      titleColor: done ? 'var(--label2)' : 'var(--label)',
+      deco: done ? 'line-through' : 'none',
+      divider: (t.last || sel) ? 'transparent' : 'var(--sep)',
+      rowBg: sel ? 'var(--selected)' : 'transparent',
+      radius: sel ? '12px' : '0',
+      outer: sel ? '4px 8px' : '0',
+      checkLabel: (done ? 'Mark as Not Done: ' : 'Mark as Done: ') + t.title,
+      toggle: function () { self.setState({ done: !done }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duo side column</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="tkp" style="width: 48px; height: 622px; box-sizing: border-box; padding-top: {{top}}px; display: flex; flex-direction: column; align-items: center">
+<sc-if value="{{camera}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; margin-bottom: 20px; border-radius: 18px; background: var(--hardware); box-shadow: 0 0 0 1px var(--sep)"></span></sc-if>
+<span aria-hidden="true" class="t-sub-b">9:41</span>
+<span aria-hidden="true" style="margin-top: 6px; display: flex"><dc-import name="Icon" icon="wifi" size="20" weight="2.2" hint-size="20px,20px"></dc-import></span>
+<div style="margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="2">
+<sc-if value="{{b.isSingle}}" hint-placeholder-val="{{ true }}"><dc-import name="BarButton" icon="{{b.first.icon}}" label="{{b.first.label}}" href="{{b.first.href}}" prominent="{{b.first.prominent}}" size="48" hint-size="48px,48px"></dc-import></sc-if>
+<sc-if value="{{b.isGroup}}" hint-placeholder-val="{{ false }}"><div style="width: 48px; border-radius: 24px; background: var(--glass); box-shadow: var(--glass-shadow); display: flex; flex-direction: column">
+<sc-for list="{{b.items}}" as="it" hint-placeholder-count="2"><a href="{{it.href}}" aria-label="{{it.label}}" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{it.icon}}" size="22" weight="2.2" hint-size="22px,22px"></dc-import></a></sc-for>
+</div></sc-if>
+</sc-for>
+</div>
+<span aria-hidden="true" style="flex: 1"></span>
+<nav aria-label="Tabs" style="width: 48px; box-sizing: border-box; padding: 4px; border-radius: 24px; background: var(--glass); box-shadow: var(--glass-shadow); display: flex; flex-direction: column">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3"><a href="{{tab.href}}" aria-label="{{tab.label}}" aria-current="{{tab.current}}" style="width: 40px; height: 44px; border-radius: 20px; background: {{tab.bg}}; color: {{tab.color}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{tab.icon}}" hint-size="24px,24px"></dc-import></a></sc-for>
+</nav>
+<span style="margin-top: 8px; display: flex"><dc-import name="BarButton" icon="search" label="Search" href="#" size="48" hint-size="48px,48px"></dc-import></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"camera":{"editor":"boolean","default":true},"items":{"editor":null},"selected":{"editor":"enum","default":"today","options":["today","upcoming","lists"]},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"top":{"editor":"int","default":0},"$preview":{"width":48,"height":622}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The trailing-edge column the system draws on the Duo outer display and the open inner display in landscape.
+    var camera = this.props.camera ?? true;
+    var sel = this.props.selected ?? 'today';
+    var dk = (this.props.theme ?? 'light') === 'dark' ? 'Dark' : '';
+    var items = this.props.items || [{ icon: 'plus', label: 'New Task' }, { icon: 'ellipsis', label: 'More' }];
+    // Toolbar items in order; neighbours with the same group key share one glass capsule.
+    var blocks = [];
+    items.forEach(function (it) {
+      var b = { icon: it.icon, label: it.label, href: it.href || '#', prominent: !!it.prominent };
+      var last = blocks[blocks.length - 1];
+      if (it.group && last && last.key === it.group) { last.items.push(b); return; }
+      blocks.push({ key: it.group || '', isGroup: !!it.group, isSingle: !it.group, first: b, items: [b] });
+    });
+    // Tabs open the Duo board for the same display where one exists.
+    var defs = [
+      { id: 'today', icon: 'tabToday', label: 'Today', href: (camera ? 'DuoOuterToday' : 'DuoInnerToday') + dk + '.dc.html' },
+      { id: 'upcoming', icon: 'tabUpcoming', label: 'Upcoming', href: '#' },
+      { id: 'lists', icon: 'tabLists', label: 'Lists', href: camera ? '#' : 'DuoInnerPortraitLists' + dk + '.dc.html' }
+    ];
+    return {
+      camera: !!camera,
+      top: this.props.top ?? 0,
+      blocks: blocks,
+      tabs: defs.map(function (t) {
+        var on = t.id === sel;
+        return { icon: t.icon, label: t.label, href: t.href, current: on ? 'page' : 'false', bg: on ? 'var(--fill)' : 'transparent', color: on ? 'var(--tint)' : 'var(--label)' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widgets: Home Screen, Lock Screen, Control Centre</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="tk" data-theme="{{theme}}" style="width: 848px; height: 900px; position: relative; overflow: hidden; box-sizing: border-box; padding: 40px; background: var(--bg); display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; gap: 40px">
+<div style="width: 364px; display: flex; flex-direction: column; gap: 16px">
+<div style="box-sizing: border-box; padding: 13px; border-radius: 32px; background: var(--wallpaper); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 22px">
+<div style="width: 158px; height: 158px; border-radius: 24px; overflow: hidden; background: var(--card)"><dc-import name="Tasks" view="w-small-today" theme="{{theme}}" hint-size="158px,158px"></dc-import></div>
+<div style="width: 158px; height: 158px; border-radius: 24px; overflow: hidden; background: var(--card)"><dc-import name="Tasks" view="w-small-work" theme="{{theme}}" hint-size="158px,158px"></dc-import></div>
+</div>
+<div style="width: 338px; height: 158px; border-radius: 24px; overflow: hidden; background: var(--card)"><dc-import name="Tasks" view="w-medium-today" theme="{{theme}}" hint-size="338px,158px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="box-sizing: border-box; padding: 13px; border-radius: 32px; background: var(--wallpaper); display: flex; gap: 22px">
+<div style="width: 158px; height: 158px; border-radius: 24px; overflow: hidden; background: var(--widget-clear); box-shadow: var(--widget-clear-edge)"><dc-import name="Tasks" view="w-small-today" render="clear" theme="{{theme}}" hint-size="158px,158px"></dc-import></div>
+<div style="width: 158px; height: 158px; border-radius: 24px; overflow: hidden; background: var(--widget-tinted); box-shadow: var(--widget-clear-edge)"><dc-import name="Tasks" view="w-small-work" render="tinted" theme="{{theme}}" hint-size="158px,158px"></dc-import></div>
+</div>
+<div style="padding: 0 13px; display: flex; gap: 22px; color: var(--label2)">
+<span class="t-foot" style="width: 158px; text-align: center">Clear</span>
+<span class="t-foot" style="width: 158px; text-align: center">Tinted</span>
+</div>
+</div>
+</div>
+
+<div style="width: 364px; display: flex; flex-direction: column; gap: 16px">
+<div style="box-sizing: border-box; padding: 13px; border-radius: 32px; background: var(--wallpaper)">
+<div style="width: 338px; height: 354px; border-radius: 24px; overflow: hidden; background: var(--card)"><dc-import name="Tasks" view="w-large-today" theme="{{theme}}" hint-size="338px,354px"></dc-import></div>
+</div>
+<div style="flex: 1; border-radius: 32px; overflow: hidden; background: var(--wallpaper)">
+<div style="height: 100%; background: var(--dim); display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--widget-ink)">
+<a href="{{quickAdd}}" style="width: 140px; height: 62px; box-sizing: border-box; padding-left: 20px; border-radius: 31px; background: var(--widget-chip); display: flex; align-items: center; gap: 10px">
+<dc-import name="Icon" icon="plus" size="22" weight="2" hint-size="22px,22px"></dc-import>
+<span class="t-sub-b">New Task</span>
+</a>
+<a href="{{quickAdd}}" aria-label="New Task" style="width: 62px; height: 62px; border-radius: 31px; background: var(--widget-chip); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="22" weight="2" hint-size="22px,22px"></dc-import></a>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 40px">
+<div style="width: 364px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 188px; box-sizing: border-box; padding: 14px 16px; border-radius: 32px; background: var(--wallpaper); color: var(--widget-ink); display: flex; flex-direction: column; align-items: center">
+<dc-import name="Tasks" view="w-lock-inline" theme="{{theme}}" hint-size="234px,26px"></dc-import>
+<div class="t-clock" aria-hidden="true">09:41</div>
+<div style="margin-top: auto; display: flex; gap: 12px">
+<div style="width: 160px; height: 72px; border-radius: 16px; overflow: hidden; background: var(--widget-clear)"><dc-import name="Tasks" view="w-lock-rect" theme="{{theme}}" hint-size="160px,72px"></dc-import></div>
+<div style="width: 72px; height: 72px; border-radius: 36px; overflow: hidden; background: var(--widget-clear)"><dc-import name="Tasks" view="w-lock-ring" theme="{{theme}}" hint-size="72px,72px"></dc-import></div>
+</div>
+</div>
+<span class="t-foot" style="text-align: center; color: var(--label2)">Details shown</span>
+</div>
+<div style="width: 364px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 188px; box-sizing: border-box; padding: 14px 16px; border-radius: 32px; background: var(--wallpaper); color: var(--widget-ink); display: flex; flex-direction: column; align-items: center">
+<dc-import name="Tasks" view="w-lock-inline" theme="{{theme}}" hint-size="234px,26px"></dc-import>
+<div class="t-clock" aria-hidden="true">09:41</div>
+<div style="margin-top: auto; display: flex; gap: 12px">
+<div style="width: 160px; height: 72px; border-radius: 16px; overflow: hidden; background: var(--widget-clear)"><dc-import name="Tasks" view="w-lock-rect-hidden" theme="{{theme}}" hint-size="160px,72px"></dc-import></div>
+<div style="width: 72px; height: 72px; border-radius: 36px; overflow: hidden; background: var(--widget-clear)"><dc-import name="Tasks" view="w-lock-ring" theme="{{theme}}" hint-size="72px,72px"></dc-import></div>
+</div>
+</div>
+<span class="t-foot" style="text-align: center; color: var(--label2)">Details hidden (default)</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":848,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var theme = this.props.theme ?? 'light';
+    var dk = theme === 'dark' ? 'Dark' : '';
+    return { theme: theme, quickAdd: 'SystemQuickAdd' + dk + '.dc.html' };
+  }
+}
+</script>
+</body>
+</html>
