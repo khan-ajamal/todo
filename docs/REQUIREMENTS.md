@@ -114,7 +114,7 @@ the rest at sign-off.
 
 | # | Decided |
 |---|---------|
-| O1 | First launch is a short welcome flow followed by a step-by-step guide to adding the Home Screen, Lock Screen, and Control Center widgets. |
+| O1 | First launch is a single welcome screen. A step-by-step guide to adding the Home Screen, Lock Screen, and Control Center widgets opens from Settings > Add Widgets. (Changed 10 Dec 2026 to follow the iOS 27 guidelines; earlier the guide followed the welcome screen.) |
 | X1 | Accessibility baseline is a launch requirement: VoiceOver, Dynamic Type up to the largest accessibility sizes, Dark Mode, Reduce Motion, Increase Contrast. |
 | V1 | Anonymous usage analytics and crash reporting through Firebase, on by default, with an off switch in Settings. |
 
@@ -144,7 +144,7 @@ These fill gaps that were not discussed, and were approved at sign-off.
 
 | # | Open | How it gets closed |
 |---|------|--------------------|
-| Q1 | App Store availability of the name "Ticked" has not been checked. | Reserve the name in App Store Connect; fall back to the suffix in P7 if it is taken. |
+| Q1 | "Ticked" is a working name. Its App Store availability has not been checked, and the name may change later (decided 10 Dec 2026). | Check in App Store Connect before the App Store listing is created; fall back to the suffix in P7 or pick a new name. |
 
 ## 15. Risks and consequences of these choices
 
@@ -156,12 +156,13 @@ These fill gaps that were not discussed, and were approved at sign-off.
 6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
 7. **One-sentence Siri capture (S1a) relies on iOS 27's Siri.** The reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Siri's language model, not our code, decides where the sentence is split into title and notes, so the exact split cannot be guaranteed. Whether the app name can be left out of the sentence, whether it works in Hindi, and which iOS 27 iPhones lack Apple Intelligence are unconfirmed and must be tested on devices before this is promised in the App Store listing.
 8. **iOS 27 as the minimum narrows the audience** to iPhones that can run it. The mockups were reviewed against the Human Interface Guidelines as updated for iOS 27 (pages dated June to October 2026) on 10 Dec 2026. Not covered by that review: system-drawn details the guidelines do not specify, such as the exact look of Siri's result card and its Done button, which need checking in Xcode.
-9. **The widget guide (O1) teaches system steps.** The guidelines advise against onboarding that explains how to use the system. The guide is kept because O1 asks for it, and it stays skippable and reachable from Settings.
-10. **iPhone Duo is not drawn.** iOS 27 adds a folding iPhone with the tab bar on the side and a wider inner display. The mockups show a standard 390 pt iPhone only. Standard components adapt on their own, but the inner-display layout needs its own design pass if that device matters for launch.
+9. **Widgets are easier to miss.** The widget guide no longer appears at first launch (O1), so people learn about widgets only from the welcome screen's one line and from Settings. Widgets are a headline feature, so watch whether people add them, and consider an in-app tip if few do.
+10. **The name can change, but it gets more expensive over time.** "Ticked" appears in the mockups, the Siri phrases, and the widget gallery. Renaming is cheap before the App Store listing exists and costly after release.
 
 ## 16. Out of scope for v1
 
 iPad, Apple Watch, and Mac apps; shared lists and assignment; tags and sections;
-custom repeat rules; attachments; Live Activities; Apple Reminders import;
+a dedicated layout for the folding iPhone Duo (standard components adapt on
+their own; decided 10 Dec 2026); custom repeat rules; attachments; Live Activities; Apple Reminders import;
 import and export; app lock; in-app purchases; languages other than English and
 Hindi; right-to-left layouts.
