@@ -12,8 +12,8 @@ the rest at sign-off.
 | # | Decided |
 |---|---------|
 | P1 | Public App Store product, free, no in-app purchases. |
-| P2 | iPhone only. No iPad, Watch, or Mac in v1. |
-| P3 | Minimum iOS 27 (raised from iOS 26 on 10 Dec 2026). Design follows the Apple Human Interface Guidelines. |
+| P2 | iPhone only, including the folding iPhone Duo (added 10 Dec 2026, see section 5). No iPad, Watch, or Mac in v1. |
+| P3 | Minimum iOS 27 (raised from iOS 26 on 10 Dec 2026). The design follows the Apple Human Interface Guidelines for iOS 27 as closely as possible. Where a guideline and an earlier decision in this document disagree, the guideline wins and the decision is updated here. Standard system components and their default placement are used before anything custom. |
 | P4 | Single user. No shared lists, no assignment. |
 | P5 | No deadline: ship when the full scope below is done and polished. |
 | P6 | Languages: English and Hindi. |
@@ -57,6 +57,11 @@ the rest at sign-off.
 | N2 | Today shows an Overdue group at the top, then tasks due today. Overdue tasks keep their original date until done or rescheduled. There is no bulk reschedule. |
 | N3 | Upcoming is a scrolling list grouped by day (Tomorrow, then dated headers, then Later). No calendar grid. |
 | N4 | Search covers task titles, notes, and subtasks, across active and completed tasks, with filters for list, priority, and completed. |
+| N5 | iPhone Duo is supported on both displays and in every posture: closed (outer display), open in landscape, open in portrait, and partly folded. The app moves between them without losing its place, its scroll position, or text being typed. |
+| N6 | On the Duo outer display, and on the open inner display in landscape, the system moves the bars to a vertical column on the trailing edge. Ticked uses the standard tab view and toolbars and does not override that placement. Every toolbar item has both an icon and a title, because the vertical bars show icons only. |
+| N7 | On the open inner display the app shows two panes with the standard split view: the task list on the leading side and the selected task on the trailing side. In portrait on the Lists tab the panes are the lists and the tasks of the selected list. When partly folded, the two panes sit either side of the fold and nothing is drawn across it. |
+| N8 | On the outer display the app is a single column, as on other iPhones. Quick-add and task detail open as sheets, with their Cancel, Add, Close, and Save actions in the vertical bar. |
+| N9 | Where the bars are vertical, New Task is a "+" toolbar button. The bottom New Task bar is used only where the tab bar is horizontal. |
 
 ## 6. Adding tasks
 
@@ -159,10 +164,12 @@ These fill gaps that were not discussed, and were approved at sign-off.
 9. **Widgets are easier to miss.** The widget guide no longer appears at first launch (O1), so people learn about widgets only from the welcome screen's one line and from Settings. Widgets are a headline feature, so watch whether people add them, and consider an in-app tip if few do.
 10. **The name can change, but it gets more expensive over time.** "Ticked" appears in the mockups, the Siri phrases, and the widget gallery. Renaming is cheap before the App Store listing exists and costly after release.
 
+11. **iPhone Duo support rests on details Apple has not published.** Confirmed from Apple's pages (read 10 Dec 2026): the vertical bars and their order, the split view around the fold, and the App Store screenshot sizes (1398 x 2034 px outer, 2007 x 2853 px inner). Assumed by me: the layout sizes used in the mockups (466 x 678 pt outer, 951 x 669 pt inner), which I worked out from those screenshot sizes at 3x; how a bottom accessory bar behaves next to a vertical tab bar, which is why N9 uses a "+" button; and where sheets sit on the outer display. Widget sizes for Duo are not in Apple's table. All of this needs checking in the Duo simulator and on a device.
+12. **iPhone Duo adds work to every screen.** Each screen now has to be built and tested in four postures, in light and dark, in English and Hindi. From April 2027 the App Store requires Duo screenshots for apps built with the iOS 27.1 SDK or later.
+
 ## 16. Out of scope for v1
 
 iPad, Apple Watch, and Mac apps; shared lists and assignment; tags and sections;
-a dedicated layout for the folding iPhone Duo (standard components adapt on
-their own; decided 10 Dec 2026); custom repeat rules; attachments; Live Activities; Apple Reminders import;
+custom repeat rules; attachments; Live Activities; Apple Reminders import;
 import and export; app lock; in-app purchases; languages other than English and
 Hindi; right-to-left layouts.
