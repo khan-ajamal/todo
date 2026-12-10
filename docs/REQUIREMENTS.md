@@ -18,6 +18,7 @@ the rest at sign-off.
 | P5 | No deadline: ship when the full scope below is done and polished. |
 | P6 | Languages: English and Hindi. |
 | P7 | The app is named **Ticked**. If the bare name is unavailable on the App Store, the name stays and gains a descriptive suffix (for example "Ticked: Tasks & Widgets"). |
+| P8 | Visual style is the pure system look: standard iOS 26 components, Liquid Glass, system type and symbols, system colours, with one accent colour as the only brand element. (Chosen 10 Dec 2026 after comparing both mockup directions.) |
 
 ## 2. Data and sync
 
@@ -141,8 +142,7 @@ These fill gaps that were not discussed, and were approved at sign-off.
 
 | # | Open | How it gets closed |
 |---|------|--------------------|
-| Q1 | Visual style: pure system look or a distinct custom style. | Mock up the same screens both ways, then choose. |
-| Q2 | App Store availability of the name "Ticked" has not been checked. | Reserve the name in App Store Connect; fall back to the suffix in P7 if it is taken. |
+| Q1 | App Store availability of the name "Ticked" has not been checked. | Reserve the name in App Store Connect; fall back to the suffix in P7 if it is taken. |
 
 ## 15. Risks and consequences of these choices
 
@@ -153,7 +153,6 @@ These fill gaps that were not discussed, and were approved at sign-off.
 5. **Location reminders are capped by iOS** at 20 monitored places per app. With more than 20 active location tasks, the app must prioritise the nearest ones. I earlier said these need "Always" location access; they can work with "While Using" access, which is the lighter request we should make.
 6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
 7. **One-sentence Siri capture (S1a) depends on iOS 27's Siri.** On iOS 26, Siri cannot pass free-form speech to a third-party app in the trigger phrase, hence the two-step fallback in S1b. On iOS 27 the reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Whether the app name can be left out of the sentence, and whether it works in Hindi, are unconfirmed and must be tested on a device before this is promised in the App Store listing.
-8. **Two existing mockups need rework.** The screens on the design canvas predate these decisions: they put a + button in the tab bar (the guidelines reserve tab bars for navigation), use a single flag instead of four priority levels, and are not in the iOS 26 visual language.
 
 ## 16. Out of scope for v1
 
