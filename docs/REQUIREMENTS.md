@@ -1,10 +1,11 @@
-# ToDo for iOS: Version 1 Requirements
+# Ticked for iOS: Version 1 Requirements
 
-Status: **draft for sign-off** (10 Dec 2026). "ToDo" is a working title.
+Status: **frozen** (10 Dec 2026). Changes from here go through an explicit
+change request.
 
 Everything under "Decided" was chosen explicitly. Items under "Assumptions"
-are my fill-ins for details we did not discuss; they are frozen along with the
-rest unless changed at sign-off.
+are fill-ins for details that were not discussed; they were approved along with
+the rest at sign-off.
 
 ## 1. Product
 
@@ -16,6 +17,7 @@ rest unless changed at sign-off.
 | P4 | Single user. No shared lists, no assignment. |
 | P5 | No deadline: ship when the full scope below is done and polished. |
 | P6 | Languages: English and Hindi. |
+| P7 | The app is named **Ticked**. If the bare name is unavailable on the App Store, the name stays and gains a descriptive suffix (for example "Ticked: Tasks & Widgets"). |
 
 ## 2. Data and sync
 
@@ -118,9 +120,9 @@ rest unless changed at sign-off.
 | E1 | SwiftUI and SwiftData, with CloudKit sync. |
 | E2 | WidgetKit and App Intents for widgets, controls, Siri, and Focus filters, sharing one data store with the app through an App Group. |
 
-## 13. Assumptions to confirm
+## 13. Approved assumptions
 
-These fill gaps we did not discuss.
+These fill gaps that were not discussed, and were approved at sign-off.
 
 1. "End of day" for C1 is local midnight.
 2. Morning summary (R2) fires at 08:00 by default, adjustable in Settings, and also mentions the overdue count. It is skipped on days with nothing due.
@@ -138,7 +140,7 @@ These fill gaps we did not discuss.
 | # | Open | How it gets closed |
 |---|------|--------------------|
 | Q1 | Visual style: pure system look or a distinct custom style. | Mock up the same screens both ways, then choose. |
-| Q2 | App name. | I propose options after the design round. |
+| Q2 | App Store availability of the name "Ticked" has not been checked. | Reserve the name in App Store Connect; fall back to the suffix in P7 if it is taken. |
 
 ## 15. Risks and consequences of these choices
 
