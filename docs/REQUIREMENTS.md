@@ -101,6 +101,8 @@ the rest at sign-off.
 | # | Decided |
 |---|---------|
 | S1 | Siri and Shortcuts actions: add a task, and mark a task done. |
+| S1a | Adding by voice takes one spoken sentence that carries both the task and its date and time, for example "add a task for 3pm tomorrow to send email to manager to get the approval of deployment". The result is a task titled "Send email to manager to get the approval of deployment", due tomorrow at 15:00, in Inbox. (Clarified 10 Dec 2026.) |
+| S1b | On iOS 27 and later with Apple Intelligence, S1a is delivered through Apple's reminders App Schema, so Siri fills the title and date from the single sentence. On iOS 26, and on devices without Apple Intelligence, the fallback is two steps: "Add a task in Ticked", then Siri asks what the task is and the spoken reply is run through the same date parser as quick-add (A1). |
 | S2 | Share sheet extension: a small editable sheet with the title pre-filled from the shared page title or text, the link saved in notes, and list and date choices before saving. |
 | S3 | Spotlight: tasks and lists appear in system search and open in the app. |
 | S4 | Focus filters: a Focus can limit the app to chosen lists. Hidden lists disappear from the app, widgets, and badge count, and their reminders are held until the Focus ends. |
@@ -150,7 +152,8 @@ These fill gaps that were not discussed, and were approved at sign-off.
 4. **Holding reminders during a Focus (S4) is best-effort.** The app reschedules pending reminders when a Focus turns on or off. If iOS does not wake the app at that moment, a reminder could arrive late or slip through.
 5. **Location reminders are capped by iOS** at 20 monitored places per app. With more than 20 active location tasks, the app must prioritise the nearest ones. I earlier said these need "Always" location access; they can work with "While Using" access, which is the lighter request we should make.
 6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
-7. **Two existing mockups need rework.** The screens on the design canvas predate these decisions: they put a + button in the tab bar (the guidelines reserve tab bars for navigation), use a single flag instead of four priority levels, and are not in the iOS 26 visual language.
+7. **One-sentence Siri capture (S1a) depends on iOS 27's Siri.** On iOS 26, Siri cannot pass free-form speech to a third-party app in the trigger phrase, hence the two-step fallback in S1b. On iOS 27 the reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Whether the app name can be left out of the sentence, and whether it works in Hindi, are unconfirmed and must be tested on a device before this is promised in the App Store listing.
+8. **Two existing mockups need rework.** The screens on the design canvas predate these decisions: they put a + button in the tab bar (the guidelines reserve tab bars for navigation), use a single flag instead of four priority levels, and are not in the iOS 26 visual language.
 
 ## 16. Out of scope for v1
 
