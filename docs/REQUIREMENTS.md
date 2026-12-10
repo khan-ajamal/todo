@@ -137,7 +137,7 @@ These fill gaps that were not discussed, and were approved at sign-off.
 6. In widgets, a task ticked off shows struck through briefly, then drops off so the next task can take its place.
 7. Marking a repeating task done from a widget, notification, or Siri creates the next occurrence exactly as in the app.
 8. Analytics never include task titles, notes, list names, or locations. No advertising identifier is used, so there is no tracking permission prompt.
-9. Notification and location permissions are requested when first needed, not during the welcome flow, except that the welcome flow offers notifications once.
+9. Notification and location permissions are requested when first needed, not during the welcome flow. Notifications are requested the first time a task with a date or time is saved, after one screen that explains the reminders and has a single Continue button. (Changed 10 Dec 2026 to follow the iOS 27 guidelines; earlier the welcome flow offered notifications once.)
 10. Settings contains: default morning summary time, badge mode, completed-task retention, show details when locked, analytics switch, language follows the system.
 
 ## 14. Open decisions
@@ -155,7 +155,9 @@ These fill gaps that were not discussed, and were approved at sign-off.
 5. **Location reminders are capped by iOS** at 20 monitored places per app. With more than 20 active location tasks, the app must prioritise the nearest ones. I earlier said these need "Always" location access; they can work with "While Using" access, which is the lighter request we should make.
 6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
 7. **One-sentence Siri capture (S1a) relies on iOS 27's Siri.** The reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Siri's language model, not our code, decides where the sentence is split into title and notes, so the exact split cannot be guaranteed. Whether the app name can be left out of the sentence, whether it works in Hindi, and which iOS 27 iPhones lack Apple Intelligence are unconfirmed and must be tested on devices before this is promised in the App Store listing.
-8. **iOS 27 as the minimum narrows the audience** to iPhones that can run it. The current mockups were drawn from the iOS 26 guidelines and need a review against the iOS 27 guidelines before build.
+8. **iOS 27 as the minimum narrows the audience** to iPhones that can run it. The mockups were reviewed against the Human Interface Guidelines as updated for iOS 27 (pages dated June to October 2026) on 10 Dec 2026. Not covered by that review: system-drawn details the guidelines do not specify, such as the exact look of Siri's result card and its Done button, which need checking in Xcode.
+9. **The widget guide (O1) teaches system steps.** The guidelines advise against onboarding that explains how to use the system. The guide is kept because O1 asks for it, and it stays skippable and reachable from Settings.
+10. **iPhone Duo is not drawn.** iOS 27 adds a folding iPhone with the tab bar on the side and a wider inner display. The mockups show a standard 390 pt iPhone only. Standard components adapt on their own, but the inner-display layout needs its own design pass if that device matters for launch.
 
 ## 16. Out of scope for v1
 
