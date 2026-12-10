@@ -13,12 +13,12 @@ the rest at sign-off.
 |---|---------|
 | P1 | Public App Store product, free, no in-app purchases. |
 | P2 | iPhone only. No iPad, Watch, or Mac in v1. |
-| P3 | Minimum iOS 26. Design follows the Apple Human Interface Guidelines. |
+| P3 | Minimum iOS 27 (raised from iOS 26 on 10 Dec 2026). Design follows the Apple Human Interface Guidelines. |
 | P4 | Single user. No shared lists, no assignment. |
 | P5 | No deadline: ship when the full scope below is done and polished. |
 | P6 | Languages: English and Hindi. |
 | P7 | The app is named **Ticked**. If the bare name is unavailable on the App Store, the name stays and gains a descriptive suffix (for example "Ticked: Tasks & Widgets"). |
-| P8 | Visual style is the pure system look: standard iOS 26 components, Liquid Glass, system type and symbols, system colours, with one accent colour as the only brand element. (Chosen 10 Dec 2026 after comparing both mockup directions.) |
+| P8 | Visual style is the pure system look: standard iOS 27 components, Liquid Glass, system type and symbols, system colours, with one accent colour as the only brand element. (Chosen 10 Dec 2026 after comparing both mockup directions.) |
 
 ## 2. Data and sync
 
@@ -33,6 +33,7 @@ the rest at sign-off.
 | # | Decided |
 |---|---------|
 | T1 | A task has: title, done state, notes, due date, optional due time, priority, subtasks, repeat rule, optional location reminder, and exactly one list. |
+| T1a | Notes double as the subtitle: the first line of a task's notes is shown under its title in lists and, where space allows, in the large widget. There is no separate subtitle field. |
 | T2 | Priority has four levels: None, Low, Medium, High. There is no separate flag. |
 | T3 | Subtasks are a simple checklist: title and checkbox only, one level deep. The parent shows progress (for example 2/5). Subtasks have no dates, reminders, or priority, and completing them never auto-completes the parent. |
 | T4 | Repeat uses presets only: daily, weekdays, weekly, monthly, yearly. Completing a repeating task creates the next occurrence. |
@@ -102,8 +103,9 @@ the rest at sign-off.
 | # | Decided |
 |---|---------|
 | S1 | Siri and Shortcuts actions: add a task, and mark a task done. |
-| S1a | Adding by voice takes one spoken sentence that carries both the task and its date and time, for example "add a task for 3pm tomorrow to send email to manager to get the approval of deployment". The result is a task titled "Send email to manager to get the approval of deployment", due tomorrow at 15:00, in Inbox. (Clarified 10 Dec 2026.) |
-| S1b | On iOS 27 and later with Apple Intelligence, S1a is delivered through Apple's reminders App Schema, so Siri fills the title and date from the single sentence. On iOS 26, and on devices without Apple Intelligence, the fallback is two steps: "Add a task in Ticked", then Siri asks what the task is and the spoken reply is run through the same date parser as quick-add (A1). |
+| S1a | Adding by voice takes one spoken sentence that carries the task and its date and time, for example "add a task for 3pm tomorrow to send email to manager to get the approval of deployment". The sentence is split, not stored whole: title "Send email to manager", subtitle (notes) "Get the approval of deployment", due tomorrow at 15:00, in Inbox. (Clarified 10 Dec 2026.) |
+| S1b | S1a is delivered through Apple's reminders App Schema on iOS 27, where Siri fills the title, notes, and date from the single sentence. On iPhones without Apple Intelligence the fallback is two steps: "Add a task in Ticked", then Siri asks what the task is; the spoken reply becomes the title, with the date detected by the same parser as quick-add (A1) and no automatic split. |
+| S1c | The automatic split into title and subtitle applies to voice only. Typed quick-add and the share sheet keep the text as entered, with dates still detected. |
 | S2 | Share sheet extension: a small editable sheet with the title pre-filled from the shared page title or text, the link saved in notes, and list and date choices before saving. |
 | S3 | Spotlight: tasks and lists appear in system search and open in the app. |
 | S4 | Focus filters: a Focus can limit the app to chosen lists. Hidden lists disappear from the app, widgets, and badge count, and their reminders are held until the Focus ends. |
@@ -152,7 +154,8 @@ These fill gaps that were not discussed, and were approved at sign-off.
 4. **Holding reminders during a Focus (S4) is best-effort.** The app reschedules pending reminders when a Focus turns on or off. If iOS does not wake the app at that moment, a reminder could arrive late or slip through.
 5. **Location reminders are capped by iOS** at 20 monitored places per app. With more than 20 active location tasks, the app must prioritise the nearest ones. I earlier said these need "Always" location access; they can work with "While Using" access, which is the lighter request we should make.
 6. **Firebase changes the privacy label.** The App Store listing will declare usage data and diagnostics as collected (not linked to identity), and a privacy policy is required.
-7. **One-sentence Siri capture (S1a) depends on iOS 27's Siri.** On iOS 26, Siri cannot pass free-form speech to a third-party app in the trigger phrase, hence the two-step fallback in S1b. On iOS 27 the reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Whether the app name can be left out of the sentence, and whether it works in Hindi, are unconfirmed and must be tested on a device before this is promised in the App Store listing.
+7. **One-sentence Siri capture (S1a) relies on iOS 27's Siri.** The reminders schema is new: a developer report from September 2026 shows Siri refusing it in beta, with no resolution posted. Siri's language model, not our code, decides where the sentence is split into title and notes, so the exact split cannot be guaranteed. Whether the app name can be left out of the sentence, whether it works in Hindi, and which iOS 27 iPhones lack Apple Intelligence are unconfirmed and must be tested on devices before this is promised in the App Store listing.
+8. **iOS 27 as the minimum narrows the audience** to iPhones that can run it. The current mockups were drawn from the iOS 26 guidelines and need a review against the iOS 27 guidelines before build.
 
 ## 16. Out of scope for v1
 
