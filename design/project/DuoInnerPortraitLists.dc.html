@@ -13,14 +13,14 @@
 <style>body{margin:0}</style>
 </helmet>
 <div class="tk" data-theme="{{theme}}" style="width: 669px; height: 951px; position: relative; overflow: hidden; background: var(--bg)">
-<div style="position: absolute; left: 0; top: 0; width: 280px; box-sizing: border-box; padding: 56px 16px 0; display: flex; flex-direction: column">
+<div style="position: absolute; left: 8px; top: 48px; bottom: 102px; width: 272px; box-sizing: border-box; padding: 8px 8px 0; border-radius: 32px; background: var(--glass); box-shadow: var(--glass-shadow); overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
 <dc-import name="BarButton" icon="listPlus" label="New List" size="48" hint-size="48px,48px"></dc-import>
 </div>
-<h1 class="t-large" style="margin: 8px 4px 0">Lists</h1>
-<dc-import name="Tasks" view="sidebar" theme="{{theme}}" hint-size="248px,392px"></dc-import>
+<h1 class="t-large" style="margin: 8px 12px 0">Lists</h1>
+<div style="height: 20px"></div>
+<dc-import name="Tasks" view="sidebar" surface="plain" theme="{{theme}}" hint-size="256px,392px"></dc-import>
 </div>
-<div aria-hidden="true" style="position: absolute; left: 280px; top: 0; bottom: 0; width: 1px; background: var(--sep)"></div>
 <div style="position: absolute; left: 297px; right: 16px; top: 56px; display: flex; flex-direction: column">
 <div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
 <dc-import name="BarButton" icon="ellipsis" label="Sort and Options" size="48" hint-size="48px,48px"></dc-import>
@@ -28,8 +28,8 @@
 <h1 class="t-large" style="margin: 8px 4px 0; color: var(--c-blue-ink)">Work</h1>
 <dc-import name="Tasks" view="list-work" detail="DuoInnerToday" theme="{{theme}}" hint-size="356px,524px"></dc-import>
 </div>
-<div style="position: absolute; left: 16px; right: 16px; bottom: 100px">
-<dc-import name="NewTaskBar" href="#" label="New Task in Work" hint-size="637px,48px"></dc-import>
+<div style="position: absolute; left: 297px; right: 16px; bottom: 100px">
+<dc-import name="NewTaskBar" href="#" label="New Task in Work" hint-size="356px,48px"></dc-import>
 </div>
 <div style="position: absolute; left: 16px; bottom: 28px">
 <dc-import name="TabBar" selected="lists" width="637" theme="{{theme}}" hint-size="637px,62px"></dc-import>

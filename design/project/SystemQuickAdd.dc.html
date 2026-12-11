@@ -26,21 +26,7 @@
 <p class="t-title2" style="margin: 0 4px">Call dentist <span style="color: {{phraseColor}}">tomorrow 3pm</span><span aria-hidden="true" style="display: inline-block; width: 2px; height: 24px; margin-left: 2px; vertical-align: -4px; background: var(--tint)"></span></p>
 <p class="t-sub" style="margin: 0 4px; color: var(--label2)">Add note</p>
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--sep)">
-<sc-if value="{{detected}}" hint-placeholder-val="{{ true }}">
-<span style="height: 44px; display: flex; align-items: center; border-radius: 22px; background: var(--tint-bg); color: var(--tint)">
-<button class="t-sub-b" style="height: 44px; padding-left: 12px; display: flex; align-items: center; gap: 6px; color: inherit"><dc-import name="Icon" icon="calendar" size="20" weight="2" hint-size="20px,20px"></dc-import>Tomorrow, 15:00</button>
-<button aria-label="Remove Date" onClick="{{clearDate}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: inherit"><dc-import name="Icon" icon="xmark" size="16" weight="2.5" hint-size="16px,16px"></dc-import></button>
-</span>
-</sc-if>
-<sc-if value="{{plain}}" hint-placeholder-val="{{ false }}">
-<button class="t-sub-b" style="height: 44px; padding: 0 14px 0 12px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 6px"><dc-import name="Icon" icon="calendar" size="20" weight="2" hint-size="20px,20px"></dc-import>Date</button>
-</sc-if>
-<button class="t-sub-b" style="height: 44px; padding: 0 12px 0 14px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 4px">Inbox<span style="color: var(--label2); display: flex"><dc-import name="Icon" icon="upDown" size="16" weight="2.5" hint-size="16px,16px"></dc-import></span></button>
-<button aria-label="Priority" style="width: 44px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="priority" size="20" weight="2" hint-size="20px,20px"></dc-import></button>
-<button aria-label="Repeat" style="width: 44px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="repeat" size="20" weight="2" hint-size="20px,20px"></dc-import></button>
-<button aria-label="Location" style="width: 44px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="pin" size="20" weight="2" hint-size="20px,20px"></dc-import></button>
-</div>
+<dc-import name="TaskChips" date="Tomorrow, 15:00" detected="{{detected}}" on-clear="{{clearDate}}" hint-size="342px,112px"></dc-import>
 </div>
 
 <div aria-hidden="true" class="t-foot" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: var(--keyboard); color: var(--label2); display: flex; align-items: center; justify-content: center">System keyboard</div>
@@ -57,7 +43,6 @@ class Component extends DCLogic {
       theme: theme,
       main: 'Main' + dk + '.dc.html',
       detected: detected,
-      plain: !detected,
       phraseColor: detected ? 'var(--tint)' : 'inherit',
       clearDate: function () { self.setState({ cleared: true }); }
     };

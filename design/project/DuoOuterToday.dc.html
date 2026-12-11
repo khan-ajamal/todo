@@ -15,7 +15,7 @@
 <div class="tk" data-theme="{{theme}}" style="width: 466px; height: 678px; position: relative; overflow: hidden; background: var(--bg)">
 <div style="position: absolute; left: 16px; top: 36px; width: 374px; display: flex; flex-direction: column">
 <h1 class="t-large" style="margin: 0 4px">Today</h1>
-<p class="t-sub" style="margin: 0 4px; color: var(--label2)">Thursday 10 December · 4 remaining</p>
+<dc-import name="Tasks" view="today-sub" hint-size="374px,20px"></dc-import>
 <dc-import name="Tasks" view="today" detail="DuoOuterDetail" theme="{{theme}}" hint-size="374px,476px"></dc-import>
 </div>
 <div style="position: absolute; right: 20px; top: 28px">
@@ -32,7 +32,7 @@ class Component extends DCLogic {
       theme: theme,
       railItems: [
         { icon: 'plus', label: 'New Task', href: 'DuoOuterQuickAdd' + dk + '.dc.html' },
-        { icon: 'ellipsis', label: 'More', href: '#' }
+        { icon: 'gear', label: 'Settings', href: '#' }
       ]
     };
   }

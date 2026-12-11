@@ -9,7 +9,7 @@
   --sheet: #F2F2F7;         /* sheet background */
   --sheet-card: #FFFFFF;    /* card inside a sheet */
   --fill: #E9E9EE;          /* chips, segments, selected tab pill */
-  --selected: #E5E5EA;      /* selected row in a split view */
+  --selected: #EDEDF2;      /* selected row in a split view (red, tint and label2 on it stay above 4.5:1) */
   --segment-on: #FFFFFF;    /* selected segment in a segmented control */
   --sep: #E5E5EA;           /* dividers */
   --dim: rgba(0, 0, 0, 0.32);
@@ -33,8 +33,8 @@
   --switch-on: #34C759;
 
   /* Liquid Glass stand-in */
-  --glass: rgba(255, 255, 255, 0.82);
-  --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
   --sheet-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
 
   /* Widgets on the wallpaper: clear and tinted renderings, Lock Screen, Control Centre */
@@ -68,7 +68,7 @@
   --sheet: #1C1C1E;
   --sheet-card: #2C2C2E;
   --fill: #3A3A3C;
-  --selected: #3A3A3C;
+  --selected: #303033;
   --segment-on: #636366;
   --sep: #38383A;
   --dim: rgba(0, 0, 0, 0.55);
@@ -119,6 +119,11 @@
 .tk a, .tkp a { color: inherit; text-decoration: none; }
 .tk button, .tkp button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .tk h1, .tk h2, .tk p, .tkp h1, .tkp h2, .tkp p { margin: 0; }
+
+/* iOS scroll edge effect: scrolled content fades out under the floating bottom bars.
+   Put <div class="tk-edge" aria-hidden="true"></div> before the bars on every board that scrolls. */
+.tk-edge { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none; background: var(--bg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 
 /* iOS text styles (Inter stands in for San Francisco) */
 .t-clock { font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.02em; }

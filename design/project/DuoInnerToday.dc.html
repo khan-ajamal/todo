@@ -13,16 +13,12 @@
 <style>body{margin:0}</style>
 </helmet>
 <div class="tk" data-theme="{{theme}}" style="width: 951px; height: 669px; position: relative; overflow: hidden; background: var(--bg)">
-<div style="position: absolute; left: 0; top: 0; width: 340px; box-sizing: border-box; padding: 16px 16px 0; display: flex; flex-direction: column">
-<div style="height: 48px; display: flex; justify-content: flex-end; align-items: center">
-<dc-import name="BarButton" icon="ellipsis" label="More" size="48" hint-size="48px,48px"></dc-import>
+<div style="position: absolute; left: 8px; top: 8px; bottom: 8px; width: 332px; box-sizing: border-box; padding: 24px 8px 0; border-radius: 32px; background: var(--glass); box-shadow: var(--glass-shadow); overflow: hidden; display: flex; flex-direction: column">
+<h1 class="t-large" style="margin: 0 12px">Today</h1>
+<div style="margin: 0 8px"><dc-import name="Tasks" view="today-sub" hint-size="300px,20px"></dc-import></div>
+<dc-import name="Tasks" view="today" select="t4" detail="DuoInnerToday" surface="plain" theme="{{theme}}" hint-size="316px,520px"></dc-import>
 </div>
-<h1 class="t-large" style="margin: 8px 4px 0">Today</h1>
-<p class="t-sub" style="margin: 0 4px; color: var(--label2)">Thursday 10 December · 4 remaining</p>
-<dc-import name="Tasks" view="today" select="t4" detail="DuoInnerToday" theme="{{theme}}" hint-size="308px,484px"></dc-import>
-</div>
-<div aria-hidden="true" style="position: absolute; left: 340px; top: 0; bottom: 0; width: 1px; background: var(--sep)"></div>
-<div style="position: absolute; left: 365px; right: 84px; top: 36px; display: flex; flex-direction: column">
+<div style="position: absolute; left: 365px; right: 84px; top: 32px; display: flex; flex-direction: column">
 <dc-import name="Tasks" view="detail" theme="{{theme}}" hint-size="502px,720px"></dc-import>
 </div>
 <div style="position: absolute; right: 20px; top: 19px">
@@ -34,7 +30,8 @@
 class Component extends DCLogic {
   renderVals() {
     var theme = this.props.theme ?? 'light';
-    return { theme: theme, railItems: [{ icon: 'plus', label: 'New Task', href: '#' }] };
+    // N6: on the open inner display the toolbar items sit in the trailing column.
+    return { theme: theme, railItems: [{ icon: 'plus', label: 'New Task', href: '#' }, { icon: 'gear', label: 'Settings', href: '#' }] };
   }
 }
 </script>

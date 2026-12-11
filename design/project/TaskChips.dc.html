@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task chips</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ticked.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="tkp" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--sep)">
+<sc-if value="{{detected}}" hint-placeholder-val="{{ true }}">
+<span style="height: 44px; display: flex; align-items: center; border-radius: 22px; background: var(--tint-bg); color: var(--tint)">
+<button class="t-sub-b" style="height: 44px; padding-left: 12px; display: flex; align-items: center; gap: 6px; color: inherit"><dc-import name="Icon" icon="calendar" size="20" weight="2" hint-size="20px,20px"></dc-import>{{date}}</button>
+<button aria-label="{{removeLabel}}" onClick="{{onClear}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: inherit"><dc-import name="Icon" icon="xmark" size="16" weight="2.5" hint-size="16px,16px"></dc-import></button>
+</span>
+</sc-if>
+<sc-if value="{{plain}}" hint-placeholder-val="{{ false }}">
+<button class="t-sub-b" style="height: 44px; padding: 0 14px 0 12px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 6px"><dc-import name="Icon" icon="calendar" size="20" weight="2" hint-size="20px,20px"></dc-import>{{dateLabel}}</button>
+</sc-if>
+<button class="t-sub-b" style="height: 44px; padding: 0 12px 0 14px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 4px">{{list}}<span style="color: var(--label2); display: flex"><dc-import name="Icon" icon="upDown" size="16" weight="2.5" hint-size="16px,16px"></dc-import></span></button>
+<sc-if value="{{extras}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{more}}" as="m" hint-placeholder-count="3">
+<button aria-label="{{m.label}}" style="width: 44px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{m.icon}}" size="20" weight="2" hint-size="20px,20px"></dc-import></button>
+</sc-for>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"date":{"editor":"text","default":"Tomorrow, 15:00"},"detected":{"editor":"boolean","default":true},"list":{"editor":"text","default":"Inbox"},"extras":{"editor":"boolean","default":true},"lang":{"editor":"enum","default":"en","options":["en","hi"]},"onClear":{"editor":null},"$preview":{"width":358,"height":112}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The chips under a new task: date, list, then priority, repeat and location (quick-add only).
+    var p = this.props;
+    var hi = (p.lang ?? 'en') === 'hi';
+    var detected = p.detected ?? true;
+    return {
+      date: p.date ?? 'Tomorrow, 15:00',
+      detected: !!detected,
+      plain: !detected,
+      dateLabel: hi ? 'तारीख़' : 'Date',
+      removeLabel: hi ? 'तारीख़ हटाएँ' : 'Remove Date',
+      onClear: p.onClear || function () {},
+      list: p.list ?? (hi ? 'इनबॉक्स' : 'Inbox'),
+      extras: p.extras ?? true,
+      more: hi
+        ? [{ icon: 'priority', label: 'प्राथमिकता: कोई नहीं' }, { icon: 'repeat', label: 'दोहराएँ: कभी नहीं' }, { icon: 'pin', label: 'स्थान: कोई नहीं' }]
+        : [{ icon: 'priority', label: 'Priority: None' }, { icon: 'repeat', label: 'Repeat: Never' }, { icon: 'pin', label: 'Location: None' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@ class Component extends DCLogic {
     var camera = this.props.camera ?? true;
     var sel = this.props.selected ?? 'today';
     var dk = (this.props.theme ?? 'light') === 'dark' ? 'Dark' : '';
-    var items = this.props.items || [{ icon: 'plus', label: 'New Task' }, { icon: 'ellipsis', label: 'More' }];
+    var items = this.props.items || [{ icon: 'plus', label: 'New Task' }, { icon: 'gear', label: 'Settings' }];
     // Toolbar items in order; neighbours with the same group key share one glass capsule.
     var blocks = [];
     items.forEach(function (it) {

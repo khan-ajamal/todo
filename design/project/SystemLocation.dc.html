@@ -15,7 +15,7 @@
 <div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
 <div style="padding: 56px 16px 0; display: flex; flex-direction: column">
 <div style="height: 44px; display: flex; align-items: center; gap: 8px"><dc-import name="BarButton" icon="chevronLeft" label="Details" href="{{detail}}" hint-size="44px,44px"></dc-import><h1 class="t-head" style="flex: 1; text-align: center">Location</h1><span style="width: 44px"></span></div>
-<label style="margin-top: 16px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; color: var(--label2)"><dc-import name="Icon" icon="search" size="18" hint-size="18px,18px"></dc-import><input aria-label="Search for a place" value="Post Office" class="t-body" style="flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--label); font-family: inherit"><button aria-label="Clear" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="xmark" size="16" weight="2.4" hint-size="16px,16px"></dc-import></button></label>
+<label style="margin-top: 16px; height: 44px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; color: var(--label2)"><dc-import name="Icon" icon="search" size="18" hint-size="18px,18px"></dc-import><input aria-label="Search for a place" value="Post Office" class="t-body" style="flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--label); font-family: inherit"><button aria-label="Clear" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ring)"><dc-import name="Icon" icon="xmarkCircle" size="18" hint-size="18px,18px"></dc-import></button></label>
 <div aria-label="Map" role="img" style="margin-top: 16px; height: 220px; border-radius: 24px; position: relative; overflow: hidden; background: var(--map)">
 <div style="position: absolute; left: -20px; right: -20px; top: 96px; height: 14px; background: var(--map-road); transform: rotate(-8deg)"></div>
 <div style="position: absolute; top: -20px; bottom: -20px; left: 210px; width: 12px; background: var(--map-road); transform: rotate(12deg)"></div>
@@ -25,26 +25,28 @@
 </div>
 <div style="margin-top: 20px; background: var(--card); border-radius: 24px; overflow: hidden">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 52px; box-sizing: border-box; border-bottom: 1px solid var(--sep)"><span style="color: var(--red); display: flex"><dc-import name="Icon" icon="pin" size="22" hint-size="22px,22px"></dc-import></span><span style="flex: 1"><span class="t-body" style="display: block">Post Office</span><span class="t-sub" style="color: var(--label2)">12 Station Road</span></span></div>
-<div style="padding: 10px 16px 12px"><div role="radiogroup" aria-label="Remind me" style="height: 36px; padding: 2px; box-sizing: border-box; border-radius: 18px; background: var(--fill); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button role="radio" aria-checked="true" class="t-sub-b" style="border-radius: 16px; background: var(--segment-on); box-shadow: var(--glass-shadow)">Arriving</button><button role="radio" aria-checked="false" class="t-sub">Leaving</button></div></div>
+<div style="padding: 10px 16px 12px"><div role="radiogroup" aria-label="Remind Me" style="height: 36px; padding: 2px; box-sizing: border-box; border-radius: 18px; background: var(--fill); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><button role="radio" aria-checked="true" class="t-sub-b" style="border-radius: 16px; background: var(--segment-on); box-shadow: var(--glass-shadow)">Arriving</button><button role="radio" aria-checked="false" class="t-sub">Leaving</button></div></div>
 </div>
 <div style="margin-top: 20px; background: var(--card); border-radius: 24px; overflow: hidden">
-<button class="t-body" style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; gap: 12px; color: var(--tint)"><dc-import name="Icon" icon="location" size="22" hint-size="22px,22px"></dc-import><span style="flex: 1; height: 100%; display: flex; align-items: center; text-align: left; border-bottom: 1px solid var(--sep)">Use Current Location</span></button>
+<button class="t-body" aria-disabled="{{deniedAttr}}" style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; gap: 12px; color: {{currentColor}}"><dc-import name="Icon" icon="location" size="22" hint-size="22px,22px"></dc-import><span style="flex: 1; height: 100%; display: flex; align-items: center; text-align: left; border-bottom: 1px solid var(--sep)">Use Current Location</span></button>
 <button class="t-body" style="width: 100%; height: 52px; padding-left: 16px; display: flex; align-items: center; gap: 12px; color: var(--tint)"><dc-import name="Icon" icon="pin" size="22" hint-size="22px,22px"></dc-import><span style="flex: 1; text-align: left">Drop a Pin on the Map</span></button>
 </div>
-<p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Your location is used only to trigger this reminder.</p>
+<sc-if value="{{denied}}" hint-placeholder-val="{{ false }}"><p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Location access for Ticked is off. You can turn it on in Settings.</p></sc-if>
 <div style="margin-top: 20px; background: var(--card); border-radius: 24px; overflow: hidden"><button class="t-body" style="width: 100%; height: 52px; padding: 0 16px; text-align: left; color: var(--red)">Remove Location</button></div>
 </div>
+<div class="tk-edge" aria-hidden="true"></div>
 <div style="position: absolute; left: 16px; bottom: 28px">
 <dc-import name="TabBar" selected="today" theme="{{theme}}" hint-size="358px,62px"></dc-import>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"denied":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     var theme = this.props.theme ?? 'light';
     var dk = theme === 'dark' ? 'Dark' : '';
-    return { theme: theme, detail: 'SystemTaskDetail' + dk + '.dc.html',  };
+    var denied = !!this.props.denied;
+    return { theme: theme, detail: 'SystemTaskDetail' + dk + '.dc.html', denied: denied, deniedAttr: denied ? 'true' : 'false', currentColor: denied ? 'var(--label2)' : 'var(--tint)' };
   }
 }
 </script>

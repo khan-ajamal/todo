@@ -26,26 +26,8 @@
 <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 34px">
 <h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Home Screen</h2>
 <div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
-<div aria-hidden="true" style="margin: 12px 12px 4px; height: 96px; border-radius: 16px; background: var(--wallpaper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
-<div style="display: flex; gap: 10px">
-<span style="width: 66px; height: 66px; box-sizing: border-box; padding: 12px 10px; border-radius: 16px; background: var(--card); display: flex; flex-direction: column; justify-content: space-between">
-<span style="width: 40px; height: 6px; border-radius: 3px; background: var(--fill)"></span>
-<span style="width: 30px; height: 6px; border-radius: 3px; background: var(--fill)"></span>
-<span style="width: 36px; height: 6px; border-radius: 3px; background: var(--fill)"></span>
-</span>
-<span style="display: grid; grid-template-columns: repeat(2, 28px); grid-auto-rows: 28px; gap: 10px">
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-</span>
-<span style="display: grid; grid-template-columns: repeat(2, 28px); grid-auto-rows: 28px; gap: 10px">
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-<span style="border-radius: 7px; background: var(--glass)"></span>
-</span>
-</div>
+<div aria-hidden="true" inert style="margin: 12px 12px 4px; height: 96px; border-radius: 16px; background: var(--wallpaper); display: flex; align-items: center; justify-content: center">
+<div style="width: 87px; height: 87px; border-radius: 13px; overflow: hidden"><div style="width: 158px; height: 158px; transform: scale(0.55); transform-origin: 0 0; background: var(--card)"><dc-import name="Tasks" view="w-small-today" theme="{{theme}}" hint-size="158px,158px"></dc-import></div></div>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none">
 <li style="display: flex; align-items: stretch; min-height: 52px"><span style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" class="t-sub-b" style="width: 28px; height: 28px; border-radius: 14px; background: var(--fill); display: flex; align-items: center; justify-content: center">1</span></span><span class="t-body" style="flex: 1; min-width: 0; padding: 9px 16px 9px 0; display: flex; align-items: center; border-bottom: 1px solid var(--sep)">Touch and hold an empty area of the Home Screen.</span></li>
@@ -57,7 +39,7 @@
 <h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Lock Screen</h2>
 <div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
 <div aria-hidden="true" style="margin: 12px 12px 4px; height: 96px; border-radius: 16px; background: var(--wallpaper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
-<span style="width: 112px; height: 26px; border-radius: 13px; background: var(--on-tint)"></span>
+<span class="t-title1" style="color: var(--widget-ink)">09:41</span>
 <span style="width: 168px; height: 34px; box-sizing: border-box; border-radius: 12px; border: 2px dashed var(--on-tint); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="18" weight="2.4" hint-size="18px,18px"></dc-import></span>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none">
@@ -70,13 +52,7 @@
 <div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
 <div aria-hidden="true" style="margin: 12px 12px 4px; height: 96px; border-radius: 16px; background: var(--wallpaper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
 <div style="display: grid; grid-template-columns: repeat(4, 30px); grid-auto-rows: 30px; gap: 10px 14px">
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
-<span style="border-radius: 15px; background: var(--glass)"></span>
+<sc-for list="{{controls}}" as="c" hint-placeholder-count="7"><span style="border-radius: 15px; background: var(--widget-chip); color: var(--widget-ink); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{c}}" size="16" weight="2.2" hint-size="16px,16px"></dc-import></span></sc-for>
 <span style="box-sizing: border-box; border-radius: 15px; border: 2px dashed var(--on-tint); color: var(--on-tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="16" weight="2.6" hint-size="16px,16px"></dc-import></span>
 </div>
 </div>
@@ -97,7 +73,9 @@ class Component extends DCLogic {
     var dk = theme === 'dark' ? 'Dark' : '';
     return {
       theme: theme,
-      settings: 'SystemSettings' + dk + '.dc.html'
+      settings: 'SystemSettings' + dk + '.dc.html',
+      // Other system controls around the empty slot, so the picture reads as Control Centre.
+      controls: ['wifi', 'moon', 'bell', 'lock', 'location', 'clock', 'calendar']
     };
   }
 }

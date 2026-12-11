@@ -54,9 +54,13 @@ Look at `project/Main.dc.html` first. Every screen follows it.
   too). Never draw an inline icon in a board.
 - `Tasks`: the ONE sample data set. Every task, list, count, date and the
   task detail form come from it: `<dc-import name="Tasks" view="today" theme="{{theme}}" hint-size="358px,520px">`.
-  Views: today, upcoming, list-work, completed, search-demo, lists, sidebar,
-  detail, notify, siri. Props: `lang="hi"`, `select="t4"` (selected row),
-  `hide="t15"` (row removed), `surface="sheet"` (cards on a sheet).
+  Views: today, today-sub (the "Thursday 10 December · 4 remaining" line),
+  upcoming, list-work, completed, search, lists, sidebar, detail, notify, siri,
+  summary, and the widget views. Props: `lang="hi"`, `select="t4"` (selected
+  row), `hide="t15"` (row removed), `swipe="t15"` (row swiped to Delete),
+  `query="demo"` (search), `empty="{{true}}"` (a day with no tasks: every view
+  shows its empty state), `surface="sheet"` (cards on a sheet) or
+  `surface="plain"` (rows straight on a glass sidebar).
   Never type a task, count or date into a board that Tasks can show. If a
   screen needs something Tasks cannot show, report it rather than typing it.
 - `TaskRow`: one task row (used by Tasks).
@@ -67,6 +71,9 @@ Look at `project/Main.dc.html` first. Every screen follows it.
   Props `href`, `label`, `undoText` (shows the Undo state instead).
 - `BarButton`: round glass toolbar button, `icon`, `label`, `href`,
   `prominent` (accent fill), `size` (44 phone, 48 Duo).
+- `TaskChips`: the chips under a new task (quick-add, share sheet): `date`,
+  `detected`, `list`, `extras` (Priority, Repeat, Location), `lang`, `on-clear`.
+- `DuoRail`: the Duo side column; toolbar items go here, never in a pane (N6).
 
 ## Copy and behaviour rules (decided)
 
@@ -95,22 +102,43 @@ Look at `project/Main.dc.html` first. Every screen follows it.
   "Overdue" is "अतिदेय"; nukta used consistently ("ख़रीदें", "बाक़ी").
 - Do not draw a status bar on phone boards (the Duo boards keep their time and
   status glyph in the side column: that is what they demonstrate).
+- Every toolbar button has a job you can name. Today's top button is Settings
+  (gear). A "..." appears only where it opens a drawn menu (the Work list's
+  Sort and Options). Pushed pages keep an empty 44 px slot so the title stays
+  centred.
+- Boards that scroll put `<div class="tk-edge" aria-hidden="true"></div>` just
+  before the bottom bars (the iOS scroll edge effect).
+- Task titles and the meta line wrap; only the note line (the first line of
+  notes, T1a) is cut with "…".
+- The open Duo's leading pane is the floating sidebar: a glass panel inset
+  8 px, with Tasks `surface="plain"` inside.
+- One count word: "remaining" (Today, large widget, Lock Screen inline).
+- Privacy wording, the same everywhere: "Ticked sends anonymous usage and
+  crash data. It never includes your tasks."
+- Snooze actions name their time: "Snooze 1 Hour", "Snooze Until 18:00",
+  "Snooze Until Tomorrow, 09:00".
+- Hindi: "कल" is used only for tomorrow (it also means yesterday); past days
+  show their date ("बुध, 9 दिसंबर").
+- Draw only system UI the app owns: no captions explaining a board, no guessed
+  system buttons (Siri shows only the app's result card).
 
 ## Sample data (all of it lives in Tasks; this is for reference)
 
 Today is Thursday 10 December 2026. Lists: Inbox (graphite, tray) 3, Work
 (blue, briefcase) 7, Personal (green, person) 6, Home (orange, house) 5,
-Reading (indigo, book) 2, All 23. Completed tasks are kept Forever by default.
+Reading (indigo, book) 2, All 23, Completed 3 (tasks done today stay in place
+until midnight, C1). Completed tasks are kept Forever by default.
 Timed reminder notification: title "Prepare slides for Friday demo",
-subtitle "14:00 · Work", body "Cover the widget flow and the Siri demo".
+subtitle "14:00 · Work", body "Cover Q4 sales and the new pricing".
 Morning summary at 08:00: title "Due Today", body "Buy groceries. 1 overdue:
 Renew car insurance." Siri creates "Send email to manager", note "Get the
 approval of deployment", Tomorrow, 15:00, Inbox.
 
 ## Checking your work
 
-Run `python3 tools/lint.py` from `design/`. It must show no problem for your
-files (other people's unfinished files will still be listed; ignore those).
+Run `python3 tools/lint.py` and `node tools/check_tasks.js` from `design/`.
+They must show no problem for your files (other people's unfinished files will
+still be listed; ignore those).
 Then read each board top to bottom as a browser would and add up heights
 against the 844 px frame: nothing may overflow, collide, or be cut off, and
 every `{{hole}}` must come from `renderVals()`. You cannot see the canvas;
@@ -120,3 +148,16 @@ Do not publish anything and do not edit `canvas.json`.
 Return: per board, what you built and which findings you applied; anything you
 could not do, and why; any token, glyph or Tasks view you needed and did not
 have.
+
+## Notes for the SwiftUI build (found in review, not drawn)
+
+- Dynamic Type up to AX5 (X1): no fixed row heights; list, detail and Settings
+  rows grow, and titles wrap. Long list names need a length limit or "…".
+- Plurals come from the String Catalog ("1 subtask", "0 remaining" says
+  "All done").
+- Large widget: show only whole rows, then "N more". Test Hindi in widgets
+  (12-hour times are wider) and Devanagari marks at tight line heights.
+- VoiceOver: priority is spoken ("High priority"), not read as "!!!"; Undo is
+  announced; swipe to delete and drag to reorder have accessibility actions.
+- Increase Contrast comes from the system colours; check the accent and red.
+- Quick-add and New List: Add is disabled while the title is empty.

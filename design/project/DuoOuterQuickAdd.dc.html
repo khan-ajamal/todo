@@ -19,20 +19,10 @@
 <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--dim)"></div>
 <div role="dialog" aria-label="New Task" style="position: absolute; left: 8px; right: 8px; bottom: 258px; padding: 16px 12px 16px 16px; box-sizing: border-box; border-radius: 34px; background: var(--card); box-shadow: var(--sheet-shadow); display: flex; gap: 12px">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h1 class="t-head" style="margin: 0 4px">New Task</h1>
 <p class="t-title2" style="margin: 0 4px">Call dentist <span style="color: var(--tint)">tomorrow 3pm</span><span aria-hidden="true" style="display: inline-block; width: 2px; height: 24px; margin-left: 2px; vertical-align: -4px; background: var(--tint)"></span></p>
 <p class="t-sub" style="margin: 0 4px; color: var(--label2)">Add note</p>
-<div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--sep)">
-<div class="t-sub-b" style="height: 44px; padding-left: 14px; border-radius: 22px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; gap: 6px">
-<dc-import name="Icon" icon="calendar" size="17" weight="2.2" hint-size="17px,17px"></dc-import>
-<span>Tomorrow, 15:00</span>
-<button aria-label="Remove Date" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="xmark" size="17" weight="2.4" hint-size="17px,17px"></dc-import></button>
-</div>
-<button class="t-sub-b" style="height: 44px; padding: 0 12px 0 14px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; gap: 6px">
-<dc-import name="Icon" icon="tray" size="17" weight="2.2" hint-size="17px,17px"></dc-import>
-<span>Inbox</span>
-<span style="color: var(--label2); display: flex"><dc-import name="Icon" icon="upDown" size="17" weight="2.2" hint-size="17px,17px"></dc-import></span>
-</button>
-</div>
+<dc-import name="TaskChips" date="Tomorrow, 15:00" hint-size="362px,112px"></dc-import>
 </div>
 <div style="width: 48px; flex: none; display: flex; flex-direction: column; gap: 8px">
 <dc-import name="BarButton" icon="xmark" label="Cancel" href="{{today}}" size="48" hint-size="48px,48px"></dc-import>

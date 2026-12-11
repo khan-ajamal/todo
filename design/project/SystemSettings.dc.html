@@ -25,6 +25,15 @@
 
 <h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Reminders</h2>
 <div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
+<sc-if value="{{notifOff}}" hint-placeholder-val="{{ false }}">
+<a href="#" style="height: 52px; padding-left: 16px; display: flex; align-items: center">
+<span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--sep)">
+<span class="t-body" style="flex: 1">Notifications</span>
+<span class="t-body" style="color: var(--label2)">Off</span>
+<span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="chevronRight" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span>
+</span>
+</a>
+</sc-if>
 <div style="height: 52px; padding-left: 16px; display: flex; align-items: center">
 <span style="flex: 1; min-width: 0; height: 100%; padding-right: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--sep)">
 <span id="lbl-summary" class="t-body" style="flex: 1">Morning Summary</span>
@@ -39,6 +48,7 @@
 </span>
 </button>
 </div>
+<sc-if value="{{notifOff}}" hint-placeholder-val="{{ false }}"><p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Reminders need notifications. You can turn them on in the Settings app.</p></sc-if>
 
 <h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Completed</h2>
 <div style="background: var(--sheet-card); border-radius: 24px; overflow: hidden">
@@ -65,7 +75,7 @@
 <button role="switch" aria-checked="{{usageChecked}}" aria-labelledby="lbl-usage" onClick="{{toggleUsage}}" style="width: 51px; height: 44px; flex: none; display: flex; align-items: center"><span style="width: 51px; height: 31px; box-sizing: border-box; padding: 2px; border-radius: 16px; background: {{usageBg}}; display: flex; justify-content: {{usageJustify}}"><span style="width: 27px; height: 27px; border-radius: 14px; background: var(--on-tint); box-shadow: var(--glass-shadow)"></span></span></button>
 </div>
 </div>
-<p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Usage and crash data is anonymous and never includes your tasks, notes, lists or locations.</p>
+<p class="t-foot" style="margin: 8px 16px 0; color: var(--label2)">Ticked sends anonymous usage and crash data. It never includes your tasks.</p>
 
 <div style="margin-top: 20px; background: var(--sheet-card); border-radius: 24px; overflow: hidden">
 <a href="{{guide}}" style="height: 52px; padding-left: 16px; display: flex; align-items: center">
@@ -84,7 +94,7 @@
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"notifications":{"editor":"enum","default":"on","options":["on","off"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     var self = this;
@@ -95,6 +105,7 @@ class Component extends DCLogic {
     var usage = s.usage === undefined ? true : s.usage;
     return {
       theme: theme,
+      notifOff: (this.props.notifications ?? 'on') === 'off',
       main: 'Main' + dk + '.dc.html',
       guide: 'SystemWidgetGuide' + dk + '.dc.html',
       lockedChecked: locked ? 'true' : 'false',

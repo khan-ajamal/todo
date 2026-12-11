@@ -649,6 +649,134 @@
    "h": 622,
    "title": "Duo side column",
    "page": "parts"
+  },
+  "SystemTodayEmpty.dc.html": {
+   "x": 928,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "30 Today, nothing due",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemTodayEmptyDark.dc.html": {
+   "x": 928,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "30 Today, nothing due · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemSearchEmpty.dc.html": {
+   "x": 1398,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "31 Search, no results",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemSearchEmptyDark.dc.html": {
+   "x": 1398,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "31 Search, no results · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemSettingsNotifOff.dc.html": {
+   "x": 1868,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "32 Settings, notifications off",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemSettingsNotifOffDark.dc.html": {
+   "x": 1868,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "32 Settings, notifications off · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemLocationDenied.dc.html": {
+   "x": 2338,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "33 Location, access off",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemLocationDeniedDark.dc.html": {
+   "x": 2338,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "33 Location, access off · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemSwipeDelete.dc.html": {
+   "x": 2808,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "34 Swipe to delete",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemSwipeDeleteDark.dc.html": {
+   "x": 2808,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "34 Swipe to delete · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "SystemDeleteList.dc.html": {
+   "x": 3278,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "35 Delete list, confirmation",
+   "radius": 40,
+   "page": "light",
+   "is_interactive": true
+  },
+  "SystemDeleteListDark.dc.html": {
+   "x": 3278,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "35 Delete list, confirmation · Dark",
+   "radius": 40,
+   "page": "dark",
+   "is_interactive": true
+  },
+  "TaskChips.dc.html": {
+   "x": 2124,
+   "y": 0,
+   "w": 358,
+   "h": 112,
+   "title": "Task chips",
+   "page": "parts"
   }
  },
  "order": [
@@ -675,6 +803,12 @@
   "SystemQuickAddHindi.dc.html",
   "SystemWidgetConfig.dc.html",
   "SystemWidgets.dc.html",
+  "SystemTodayEmpty.dc.html",
+  "SystemSearchEmpty.dc.html",
+  "SystemSettingsNotifOff.dc.html",
+  "SystemLocationDenied.dc.html",
+  "SystemSwipeDelete.dc.html",
+  "SystemDeleteList.dc.html",
   "DuoOuterToday.dc.html",
   "DuoOuterQuickAdd.dc.html",
   "DuoOuterDetail.dc.html",
@@ -704,6 +838,12 @@
   "SystemQuickAddHindiDark.dc.html",
   "SystemWidgetConfigDark.dc.html",
   "SystemWidgetsDark.dc.html",
+  "SystemTodayEmptyDark.dc.html",
+  "SystemSearchEmptyDark.dc.html",
+  "SystemSettingsNotifOffDark.dc.html",
+  "SystemLocationDeniedDark.dc.html",
+  "SystemSwipeDeleteDark.dc.html",
+  "SystemDeleteListDark.dc.html",
   "DuoOuterTodayDark.dc.html",
   "DuoOuterQuickAddDark.dc.html",
   "DuoOuterDetailDark.dc.html",
@@ -716,7 +856,8 @@
   "NewTaskBar.dc.html",
   "BarButton.dc.html",
   "Icon.dc.html",
-  "DuoRail.dc.html"
+  "DuoRail.dc.html",
+  "TaskChips.dc.html"
  ],
  "notes": {
   "hlight": {

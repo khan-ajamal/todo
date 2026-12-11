@@ -13,6 +13,10 @@
 </helmet>
 <div class="tkp" style="display: flex; flex-direction: column">
 
+<sc-if value="{{isTodaySub}}" hint-placeholder-val="{{ false }}">
+<p class="t-sub" style="margin: 0 4px; color: var(--label2)">{{todaySub}}</p>
+</sc-if>
+
 <sc-if value="{{isGroups}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
 <sc-if value="{{g.hasHeader}}" hint-placeholder-val="{{ true }}"><h2 class="t-sub-b" style="margin: 20px 16px 8px; color: {{g.headerColor}}">{{g.header}}</h2></sc-if>
@@ -20,6 +24,14 @@
 <sc-for list="{{g.rows}}" as="row" hint-placeholder-count="3"><dc-import name="TaskRow" task="{{row}}" hint-size="100%,60px"></dc-import></sc-for>
 </div>
 </sc-for>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 160px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--label2)">
+<dc-import name="Icon" icon="{{emptyIcon}}" size="48" weight="1.6" hint-size="48px,48px"></dc-import>
+<p class="t-title2" style="margin-top: 16px; color: var(--label)">{{emptyTitle}}</p>
+<sc-if value="{{hasEmptyDesc}}" hint-placeholder-val="{{ false }}"><p class="t-sub" style="margin-top: 4px">{{emptyDesc}}</p></sc-if>
+</div>
 </sc-if>
 
 <sc-if value="{{isLists}}" hint-placeholder-val="{{ false }}">
@@ -45,7 +57,7 @@
 <button aria-label="Mark as Done: {{d.title}}" style="width: 52px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--ring)"></span></button>
 <div style="flex: 1; min-width: 0; padding-top: 9px">
 <div class="t-title2">{{d.title}}</div>
-<div class="t-body" style="margin-top: 4px; color: var(--label2)">{{d.note}}</div>
+<div class="t-body" style="margin-top: 4px; color: var(--label2); overflow-wrap: anywhere">{{d.note}}</div>
 </div>
 </div>
 <sc-for list="{{d.cards}}" as="card" hint-placeholder-count="2">
@@ -55,14 +67,15 @@
 <span style="color: var(--label2); display: flex"><dc-import name="Icon" icon="{{r.icon}}" size="22" hint-size="22px,22px"></dc-import></span>
 <span style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 6px; padding-right: 16px; border-bottom: 1px solid {{r.divider}}">
 <span class="t-body" style="flex: 1">{{r.label}}</span>
-<span class="t-body" style="color: var(--label2)">{{r.value}}</span>
+<sc-if value="{{r.pill}}" hint-placeholder-val="{{ false }}"><span class="t-body" style="height: 34px; padding: 0 11px; border-radius: 17px; background: var(--fill); display: flex; align-items: center">{{r.value}}</span></sc-if>
+<sc-if value="{{r.plain}}" hint-placeholder-val="{{ true }}"><span class="t-body" style="color: var(--label2)">{{r.value}}</span></sc-if>
 <sc-if value="{{r.hasAccessory}}" hint-placeholder-val="{{ true }}"><span style="color: var(--ring); display: flex"><dc-import name="Icon" icon="{{r.accessory}}" size="16" weight="2.4" hint-size="16px,16px"></dc-import></span></sc-if>
 </span>
 </a>
 </sc-for>
 </div>
 </sc-for>
-<h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Subtasks · {{d.subDone}} of {{d.subTotal}}</h2>
+<h2 class="t-sub-b" style="margin: 20px 16px 8px; color: var(--label2)">Subtasks</h2>
 <div style="background: {{surface}}; border-radius: 24px; overflow: hidden">
 <sc-for list="{{d.subs}}" as="s" hint-placeholder-count="2"><dc-import name="TaskRow" task="{{s}}" hint-size="100%,52px"></dc-import></sc-for>
 <button style="width: 100%; height: 52px; display: flex; align-items: center; color: var(--tint)"><span style="width: 52px; display: flex; justify-content: center"><dc-import name="Icon" icon="plus" size="20" hint-size="20px,20px"></dc-import></span><span class="t-body">Add Subtask</span></button>
@@ -95,7 +108,7 @@
 <span style="width: 28px; height: 28px; border-radius: 14px; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
 <span class="t-title1">{{w.count}}</span>
 </div>
-<div class="t-sub-b" style="color: {{w.nameColor}}">{{w.name}}</div>
+<div class="t-sub-b" style="color: {{w.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.name}}</div>
 <sc-for list="{{w.rows}}" as="r" hint-placeholder-count="3">
 <div style="height: 24px; display: flex; align-items: center">
 <button aria-label="Mark as Done: {{r.title}}" style="width: 40px; height: 24px; margin-left: -16px; padding-left: 16px; box-sizing: border-box; flex: none; display: flex; align-items: center"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; border: 1.5px solid {{w.ring}}"></span></button>
@@ -106,22 +119,17 @@
 </sc-if>
 
 <sc-if value="{{isWMedium}}" hint-placeholder-val="{{ false }}">
-<div style="width: 338px; height: 158px; box-sizing: border-box; padding: 16px; display: flex; gap: 14px">
-<div style="width: 88px; flex: none; display: flex; flex-direction: column; justify-content: space-between">
-<div style="display: flex; flex-direction: column">
-<div style="height: 34px; display: flex; justify-content: space-between; align-items: center">
-<span style="width: 28px; height: 28px; border-radius: 14px; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
-<span class="t-title1">{{w.count}}</span>
+<div style="width: 338px; height: 158px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; flex-direction: column">
+<div style="height: 36px; flex: none; display: flex; align-items: center; gap: 8px">
+<span style="width: 28px; height: 28px; border-radius: 14px; flex: none; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
+<span class="t-sub-b" style="flex: 1; min-width: 0; color: {{w.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.name}}</span>
+<span class="t-title2">{{w.count}}</span>
+<a href="{{quickAddHref}}" aria-label="New Task" style="width: 44px; height: 44px; margin: -4px -4px -4px 0; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="20" weight="2" hint-size="20px,20px"></dc-import></span></a>
 </div>
-<div class="t-sub-b" style="color: {{w.nameColor}}">{{w.name}}</div>
-<sc-if value="{{w.hasOverdue}}" hint-placeholder-val="{{ true }}"><div class="t-cap" style="color: var(--red)">{{w.overdue}}</div></sc-if>
-</div>
-<a href="{{quickAddHref}}" aria-label="New Task" style="width: 44px; height: 44px; margin: 0 0 -4px -4px; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="20" weight="2" hint-size="20px,20px"></dc-import></span></a>
-</div>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center">
-<sc-for list="{{w.rows}}" as="r" hint-placeholder-count="4">
-<div style="height: 31px; display: flex; align-items: center">
-<button aria-label="Mark as Done: {{r.title}}" style="width: 44px; height: 31px; margin-left: -13px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--ring)"></span></button>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<sc-for list="{{w.rows}}" as="r" hint-placeholder-count="3">
+<div style="height: 30px; display: flex; align-items: center">
+<button aria-label="Mark as Done: {{r.title}}" style="width: 44px; height: 30px; margin-left: -13px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--ring)"></span></button>
 <a href="{{mainHref}}" aria-label="Open {{r.title}}" style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px">
 <span class="t-sub" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
 <sc-if value="{{r.hasWhen}}" hint-placeholder-val="{{ true }}"><span class="t-foot" style="flex: none; color: {{r.whenColor}}">{{r.when}}</span></sc-if>
@@ -136,8 +144,8 @@
 <div style="width: 338px; height: 354px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column">
 <div style="height: 44px; display: flex; align-items: center; gap: 10px">
 <span style="width: 28px; height: 28px; border-radius: 14px; flex: none; background: {{w.badgeBg}}; color: {{w.badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="{{w.icon}}" size="17" weight="2.4" hint-size="17px,17px"></dc-import></span>
-<span class="t-title2" style="flex: 1; color: {{w.nameColor}}">{{w.name}}</span>
-<span class="t-foot" style="color: var(--label2)">{{w.count}} remaining</span>
+<span class="t-title2" style="flex: 1; min-width: 0; color: {{w.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.name}}</span>
+<span class="t-foot" style="flex: none; color: var(--label2)">{{w.count}} remaining</span>
 <a href="{{quickAddHref}}" aria-label="New Task" style="width: 44px; height: 44px; margin-right: -4px; flex: none; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; background: var(--tint-bg); color: var(--tint); display: flex; align-items: center; justify-content: center"><dc-import name="Icon" icon="plus" size="20" weight="2" hint-size="20px,20px"></dc-import></span></a>
 </div>
 <sc-for list="{{w.sections}}" as="g" hint-placeholder-count="2">
@@ -159,16 +167,16 @@
 </sc-if>
 
 <sc-if value="{{isWLockRect}}" hint-placeholder-val="{{ false }}">
-<a href="{{mainHref}}" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; color: var(--widget-ink)">
-<span class="t-cap" style="color: var(--widget-ink2)">Next · {{w.nextTime}}</span>
-<span class="t-sub-b" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.nextTitle}}</span>
-<span class="t-cap" style="color: var(--widget-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Then: {{w.thenTitle}}, {{w.thenTime}}</span>
+<a href="{{mainHref}}" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 2px; display: flex; flex-direction: column; color: var(--widget-ink)">
+<span class="t-cap" style="color: var(--widget-ink2)">{{w.rectCaption}}</span>
+<span class="t-sub-b" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{w.rectTitle}}</span>
+<sc-if value="{{w.hasThen}}" hint-placeholder-val="{{ true }}"><span class="t-cap" style="color: var(--widget-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Then: {{w.thenTitle}}, {{w.thenTime}}</span></sc-if>
 </a>
 </sc-if>
 
 <sc-if value="{{isWLockHidden}}" hint-placeholder-val="{{ false }}">
-<a href="{{mainHref}}" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; color: var(--widget-ink)">
-<span class="t-cap" style="color: var(--widget-ink2)">{{w.left}} tasks left today</span>
+<a href="{{mainHref}}" aria-label="Next task, hidden while locked" style="width: 160px; height: 72px; box-sizing: border-box; padding: 10px 2px; display: flex; flex-direction: column; color: var(--widget-ink)">
+<span class="t-cap" style="color: var(--widget-ink2)">{{w.rectCaption}}</span>
 <span aria-hidden="true" style="height: 20px; display: flex; align-items: center"><span style="width: 124px; height: 10px; border-radius: 5px; background: var(--widget-track)"></span></span>
 <span aria-hidden="true" style="height: 16px; display: flex; align-items: center"><span style="width: 76px; height: 8px; border-radius: 4px; background: var(--widget-track)"></span></span>
 </a>
@@ -182,12 +190,12 @@
 </sc-if>
 
 <sc-if value="{{isWLockInline}}" hint-placeholder-val="{{ false }}">
-<a href="{{mainHref}}" class="t-sub-b" style="width: 234px; height: 26px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--widget-ink)"><dc-import name="Icon" icon="checkCircle" size="16" weight="2.4" hint-size="16px,16px"></dc-import>{{w.left}} tasks left today</a>
+<a href="{{mainHref}}" class="t-sub-b" style="height: 26px; display: inline-flex; align-items: center; gap: 6px; color: var(--widget-ink)"><dc-import name="Icon" icon="checkCircle" size="16" weight="2.4" hint-size="16px,16px"></dc-import>{{w.left}} remaining</a>
 </sc-if>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","default":"today","options":["today","upcoming","list-work","completed","search-demo","lists","sidebar","detail","notify","siri","summary","w-small-today","w-small-work","w-medium-today","w-medium-work","w-large-today","w-lock-rect","w-lock-rect-hidden","w-lock-ring","w-lock-inline"]},"render":{"editor":"enum","default":"full","options":["full","clear","tinted"]},"lang":{"editor":"enum","default":"en","options":["en","hi"]},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"select":{"editor":"text","default":""},"detail":{"editor":"text","default":"SystemTaskDetail"},"hide":{"editor":"text","default":""},"surface":{"editor":"enum","default":"card","options":["card","sheet"]},"$preview":{"width":358,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","default":"today","options":["today","today-sub","upcoming","list-work","completed","search","lists","sidebar","detail","notify","siri","summary","w-small-today","w-small-work","w-medium-today","w-medium-work","w-large-today","w-lock-rect","w-lock-rect-hidden","w-lock-ring","w-lock-inline"]},"render":{"editor":"enum","default":"full","options":["full","clear","tinted"]},"lang":{"editor":"enum","default":"en","options":["en","hi"]},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"select":{"editor":"text","default":""},"detail":{"editor":"text","default":"SystemTaskDetail"},"hide":{"editor":"text","default":""},"swipe":{"editor":"text","default":""},"query":{"editor":"text","default":"demo"},"empty":{"editor":"boolean","default":false},"surface":{"editor":"enum","default":"card","options":["card","sheet","plain"]},"$preview":{"width":358,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     // ---- The one sample data set. Today is Thursday 10 December 2026. ----
@@ -196,22 +204,22 @@ class Component extends DCLogic {
       work:     { name: 'Work',     hi: 'काम',     color: 'blue',     icon: 'briefcase' },
       personal: { name: 'Personal', hi: 'निजी',    color: 'green',    icon: 'person' },
       home:     { name: 'Home',     hi: 'घर',      color: 'orange',   icon: 'house' },
-      reading:  { name: 'Reading',  hi: 'पढ़ाई',    color: 'indigo',   icon: 'book' }
+      reading:  { name: 'Reading',  hi: 'पढ़ना',    color: 'indigo',   icon: 'book' }
     };
     var LIST_ORDER = ['work', 'personal', 'home', 'reading'];
     // date: 'YYYY-MM-DD' or null; time: 'HH:MM' or null; prio: 0 none, 1 low, 2 medium, 3 high.
     var T = [
       { id: 't1', title: 'Renew car insurance', hi: 'कार का बीमा रिन्यू करें', list: 'personal', prio: 3, date: '2026-12-09' },
-      { id: 't2', title: 'Review login pull request', hi: 'लॉगिन पुल रिक्वेस्ट की समीक्षा करें', list: 'work', date: '2026-12-10', time: '09:30', done: true, doneOn: '2026-12-10' },
+      { id: 't2', title: 'Review login pull request', hi: 'लॉगिन पुल रिक्वेस्ट रिव्यू करें', list: 'work', date: '2026-12-10', time: '09:30', done: true, doneOn: '2026-12-10' },
       { id: 't3', title: 'Book dentist appointment', hi: 'डेंटिस्ट का अपॉइंटमेंट बुक करें', list: 'personal', date: '2026-12-10', time: '11:00', done: true, doneOn: '2026-12-10' },
-      { id: 't4', title: 'Prepare slides for Friday demo', hi: 'शुक्रवार के डेमो की स्लाइड बनाएँ', list: 'work', prio: 2, date: '2026-12-10', time: '14:00', note: 'Cover the widget flow and the Siri demo', hiNote: 'विजेट फ़्लो और Siri डेमो शामिल करें', subs: [{ t: 'Draft the outline', done: true }, { t: 'Add widget screenshots' }] },
+      { id: 't4', title: 'Prepare slides for Friday demo', hi: 'शुक्रवार के डेमो की स्लाइड बनाएँ', list: 'work', prio: 2, date: '2026-12-10', time: '14:00', note: 'Cover Q4 sales and the new pricing', hiNote: 'Q4 की बिक्री और नई कीमतें शामिल करें', subs: [{ t: 'Draft the outline', done: true }, { t: 'Add sales charts' }] },
       { id: 't5', title: 'Buy groceries', hi: 'किराने का सामान ख़रीदें', list: 'home', date: '2026-12-10', subs: [{ t: 'Milk', done: true }, { t: 'Bread', done: true }, { t: 'Eggs' }, { t: 'Rice' }, { t: 'Coffee' }] },
       { id: 't6', title: 'Call mum', hi: 'माँ को फ़ोन करें', list: 'personal', date: '2026-12-10', time: '20:00', repeat: 'Weekly', hiRepeat: 'हर हफ़्ते' },
       { id: 't7', title: 'Friday demo run-through', list: 'work', prio: 3, date: '2026-12-11', time: '10:00' },
       { id: 't8', title: 'Send email to manager', list: 'inbox', date: '2026-12-11', time: '15:00', note: 'Get the approval of deployment' },
       { id: 't9', title: 'Water the plants', list: 'home', date: '2026-12-12', repeat: 'Weekly' },
       { id: 't10', title: 'Submit expense report', list: 'work', prio: 1, date: '2026-12-14', time: '09:00' },
-      { id: 't11', title: 'Pick up parcel', list: 'personal', date: '2026-12-14', place: 'Arriving at Post Office' },
+      { id: 't11', title: 'Pick up parcel', list: 'personal', date: '2026-12-14', place: 'Arriving at Post Office', hiPlace: 'डाकघर पहुँचने पर' },
       { id: 't12', title: 'Book team offsite venue', list: 'work', date: '2026-12-17', note: 'Pick a date after the demo' },
       { id: 't13', title: 'Renew developer account', list: 'work', date: '2026-12-18' },
       { id: 't14', title: 'Reply to design review', list: 'work' },
@@ -226,10 +234,12 @@ class Component extends DCLogic {
       { id: 't23', title: 'Change the bedsheets', list: 'home' },
       { id: 't24', title: 'Finish chapter 4', list: 'reading' },
       { id: 't25', title: 'Return library books', list: 'reading' },
-      { id: 'c1', title: 'Record demo video', list: 'work', time: '17:30', done: true, doneOn: '2026-12-08' },
+      { id: 'c1', title: 'Book demo room', list: 'work', done: true, doneOn: '2026-12-08' },
       { id: 'c2', title: 'Pay internet bill', list: 'home', done: true, doneOn: '2026-12-09' },
       { id: 'c3', title: 'Send invoice', list: 'work', time: '11:00', done: true, doneOn: '2026-12-09' }
     ];
+    // empty: the same screens on a day with no tasks at all (empty states, widget guards).
+    if (this.props.empty) T = [];
     var WORK_ORDER = ['t2', 't14', 't4', 't7', 't15', 't12', 't13', 't10'];
     var TODAY = '2026-12-10';
 
@@ -240,14 +250,21 @@ class Component extends DCLogic {
     var dark = (props.theme ?? 'light') === 'dark';
     var hideId = props.hide || '';
     var selectId = props.select || '';
+    var swipeId = props.swipe || '';
+    var query = props.query ?? 'demo';
     var detailHref = (props.detail || 'SystemTaskDetail') + (dark ? 'Dark' : '') + '.dc.html';
     var listHref = 'SystemList' + (dark ? 'Dark' : '') + '.dc.html';
     var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var HI_DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+    var HI_DAYS_LONG = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+    function day(d) { return new Date(d + 'T12:00:00'); }
     function dayDiff(d) { return Math.round((Date.parse(d) - Date.parse(TODAY)) / 86400000); }
-    function shortDate(d) { var x = new Date(d + 'T12:00:00'); return DAYS[x.getDay()] + ' ' + x.getDate() + ' Dec'; }
+    function shortDate(d) { var x = day(d); return hi ? HI_DAYS[x.getDay()] + ', ' + x.getDate() + ' दिसंबर' : DAYS[x.getDay()] + ' ' + x.getDate() + ' Dec'; }
+    // Hindi uses "कल" only for tomorrow: it also means yesterday, so past days show their date.
     function relDay(d) {
       var n = dayDiff(d);
-      if (hi) return n === -1 || n === 1 ? 'कल' : n === 0 ? 'आज' : shortDate(d);
+      if (hi) return n === 0 ? 'आज' : n === 1 ? 'कल' : shortDate(d);
       return n === -1 ? 'Yesterday' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDate(d);
     }
     function clock(t) {
@@ -257,8 +274,8 @@ class Component extends DCLogic {
     }
     function marks(p) { return p ? '!!!'.slice(0, p) + ' ' : ''; }
     function subLabel(t) {
-      var done = t.subs.filter(function (s) { return s.done; }).length;
-      return hi ? t.subs.length + ' में से ' + done + ' उप-कार्य' : done + ' of ' + t.subs.length + ' subtasks';
+      var done = t.subs.filter(function (s) { return s.done; }).length, all = t.subs.length;
+      return hi ? all + ' में से ' + done + ' उप-कार्य' : done + ' of ' + all + (all === 1 ? ' subtask' : ' subtasks');
     }
     // mode: 'time' (date is in the header), 'full' (relative day plus time), 'done' (completed list)
     function row(t, mode, opts) {
@@ -270,7 +287,7 @@ class Component extends DCLogic {
       var extras = [];
       if (t.subs) extras.push(subLabel(t));
       if (t.repeat) extras.push(hi ? t.hiRepeat : t.repeat);
-      if (t.place) extras.push(t.place);
+      if (t.place) extras.push(hi ? t.hiPlace : t.place);
       return {
         id: t.id,
         title: hi ? t.hi : t.title,
@@ -283,7 +300,8 @@ class Component extends DCLogic {
         extra: extras.join(' · '),
         done: !!t.done,
         href: detailHref,
-        selected: t.id === selectId
+        selected: t.id === selectId,
+        swiped: t.id === swipeId
       };
     }
     function finish(rows) { if (rows.length) rows[rows.length - 1].last = true; return rows; }
@@ -292,6 +310,17 @@ class Component extends DCLogic {
     function group(header, rows, red) {
       return { header: header, hasHeader: !!header, headerColor: red ? 'var(--red)' : 'var(--label2)', rows: finish(rows), top: header ? '0' : '20px' };
     }
+
+    // ---- Today's numbers, shared by the Today subtitle and the widgets ----
+    function isLate(t) { return !t.done && t.date && dayDiff(t.date) < 0; }
+    var lateOpen = T.filter(isLate);
+    var dueToday = T.filter(function (t) { return t.date === TODAY; });
+    var dueOpen = dueToday.filter(function (t) { return !t.done; });
+    var todayOpen = lateOpen.concat(dueOpen);
+    var td = day(TODAY);
+    var todaySub = hi
+      ? HI_DAYS_LONG[td.getDay()] + ', ' + td.getDate() + ' दिसंबर' + (todayOpen.length ? ' · ' + todayOpen.length + ' बाक़ी' : '')
+      : DAYS_LONG[td.getDay()] + ' ' + td.getDate() + ' December' + (todayOpen.length ? ' · ' + todayOpen.length + ' remaining' : '');
 
     // ---- Views ----
     var groups = [];
@@ -309,9 +338,9 @@ class Component extends DCLogic {
         groups.push(group(head, T.filter(function (t) { return open(t) && t.date === d; }).map(function (t) { return row(t, 'time', {}); })));
       });
       var later = T.filter(function (t) { return open(t) && t.date && dayDiff(t.date) > 7; });
-      if (later.length) groups.push(group('Later', later.map(function (t) { return row(t, 'full', {}); })));
+      groups.push(group('Later', later.map(function (t) { return row(t, 'full', {}); })));
     } else if (view === 'list-work') {
-      groups.push(group('', WORK_ORDER.map(byId).filter(function (t) { return t.id !== hideId && (!t.done || t.doneOn === TODAY); }).map(function (t) { return row(t, 'full', { noList: true }); })));
+      groups.push(group('', WORK_ORDER.map(byId).filter(function (t) { return t && t.id !== hideId && (!t.done || t.doneOn === TODAY); }).map(function (t) { return row(t, 'full', { noList: true }); })));
     } else if (view === 'completed') {
       var days = [];
       T.forEach(function (t) { if (t.done && t.doneOn < TODAY && days.indexOf(t.doneOn) < 0) days.push(t.doneOn); });
@@ -320,21 +349,34 @@ class Component extends DCLogic {
         var head = dayDiff(d) === -1 ? 'Yesterday · ' + shortDate(d) : shortDate(d);
         groups.push(group(head, T.filter(function (t) { return t.done && t.doneOn === d; }).map(function (t) { return row(t, 'done', {}); })));
       });
-    } else if (view === 'search-demo') {
+    } else if (view === 'search') {
+      // N4: titles, notes and subtasks, active and completed.
+      var q = query.toLowerCase();
+      function has(x) { return !!x && x.toLowerCase().indexOf(q) >= 0; }
       groups.push(group('', T.filter(function (t) {
-        return /demo/i.test(t.title) || /demo/i.test(t.note || '');
+        return has(t.title) || has(t.note) || (t.subs || []).some(function (s) { return has(s.t); });
       }).map(function (t) { return row(t, 'full', {}); })));
     }
+    groups = groups.filter(function (g) { return g.rows.length; });
+    var EMPTY = {
+      today: { icon: 'tabToday', title: hi ? 'आज कोई कार्य नहीं' : 'Nothing Due Today' },
+      upcoming: { icon: 'tabUpcoming', title: 'Nothing Upcoming' },
+      'list-work': { icon: 'list', title: 'No Tasks' },
+      completed: { icon: 'checkCircle', title: 'No Completed Tasks' },
+      search: { icon: 'search', title: 'No Results for “' + query + '”', desc: 'Check the spelling or try a new search.' }
+    };
+    var empty = EMPTY[view] && !groups.length ? EMPTY[view] : null;
 
-    // Lists: counts come from the tasks above.
+    // Lists: counts come from the tasks above. Completed counts what the Completed view shows.
     function count(id) { return T.filter(function (t) { return !t.done && (id === 'all' || t.list === id); }).length; }
+    var completedCount = T.filter(function (t) { return t.done && t.doneOn < TODAY; }).length;
     var sidebar = view === 'sidebar';
     function listRow(id, name, color, icon, last, selected) {
       return {
-        name: name, count: String(id === 'completed' ? T.filter(function (t) { return t.done; }).length : count(id)),
+        name: name, count: String(id === 'completed' ? completedCount : count(id)),
         color: 'var(--c-' + color + ')', icon: icon, href: listHref,
         chevron: !sidebar, divider: (last || selected) ? 'transparent' : 'var(--sep)',
-        bg: selected ? 'var(--selected)' : 'transparent', radius: selected ? '12px' : '0', outer: selected ? '4px 8px' : '0'
+        bg: selected ? 'var(--selected)' : 'transparent', radius: selected ? '16px' : '0', outer: selected ? '4px 8px' : '0'
       };
     }
     var listGroups = [
@@ -344,43 +386,39 @@ class Component extends DCLogic {
     ];
 
     // Task detail for t4. Changes save as they are made, so there is no Save button.
-    var t4 = byId('t4');
+    // Date and Time are compact date pickers, drawn like Morning Summary in Settings.
+    var NONE = { title: '', note: '', time: '', date: '', list: 'inbox', subs: [] };
+    var t4 = byId('t4') || NONE;
     var d = {
       title: t4.title, note: t4.note,
       cards: [
         [
-          { icon: 'calendar', label: 'Date', value: 'Today', hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
-          { icon: 'clock', label: 'Time', value: '14:00', hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
-          { icon: 'repeat', label: 'Repeat', value: 'Never', hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
-          { icon: 'pin', label: 'Location', value: 'None', hasAccessory: true, accessory: 'chevronRight', divider: 'transparent', href: 'SystemLocation' + (dark ? 'Dark' : '') + '.dc.html' }
+          { icon: 'calendar', label: 'Date', value: t4.date ? +t4.date.slice(8) + ' Dec ' + t4.date.slice(0, 4) : '', pill: true, plain: false, hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
+          { icon: 'clock', label: 'Time', value: t4.time, pill: true, plain: false, hasAccessory: false, accessory: 'chevronRight', divider: 'var(--sep)', href: '#' },
+          { icon: 'repeat', label: 'Repeat', value: 'Never', pill: false, plain: true, hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
+          { icon: 'pin', label: 'Location', value: 'None', pill: false, plain: true, hasAccessory: true, accessory: 'chevronRight', divider: 'transparent', href: 'SystemLocation' + (dark ? 'Dark' : '') + '.dc.html' }
         ],
         [
-          { icon: 'priority', label: 'Priority', value: 'Medium', hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
-          { icon: 'briefcase', label: 'List', value: 'Work', hasAccessory: true, accessory: 'upDown', divider: 'transparent', href: '#' }
+          { icon: 'priority', label: 'Priority', value: 'Medium', pill: false, plain: true, hasAccessory: true, accessory: 'upDown', divider: 'var(--sep)', href: '#' },
+          { icon: 'briefcase', label: 'List', value: LISTS[t4.list].name, pill: false, plain: true, hasAccessory: true, accessory: 'upDown', divider: 'transparent', href: '#' }
         ]
       ],
-      subDone: t4.subs.filter(function (s) { return s.done; }).length,
-      subTotal: t4.subs.length,
       subs: t4.subs.map(function (s) { return { title: s.t, done: !!s.done, href: '#' }; })
     };
     var n = { title: t4.title, subtitle: t4.time + ' · ' + LISTS[t4.list].name, body: t4.note };
-    var t8 = byId('t8');
+    var t8 = byId('t8') || NONE;
     var s = { title: t8.title, note: t8.note, when: 'Tomorrow, ' + t8.time, listName: LISTS[t8.list].name, listColor: 'var(--c-' + LISTS[t8.list].color + ')' };
 
     // ---- Widgets. Every task and count comes from T. Widgets are English only. ----
     // render: 'full' (list colours) or 'clear' / 'tinted' (small widget only, content in one colour).
-    function isLate(t) { return !t.done && t.date && dayDiff(t.date) < 0; }
     function wRow(t) {
       var n = t.date ? dayDiff(t.date) : null;
       var when = n === null ? '' : n === 0 ? (t.time || '') : relDay(t.date);
       return { title: t.title, note: t.note || '', hasNote: !!t.note, when: when, hasWhen: !!when, whenColor: n !== null && n < 0 ? 'var(--red)' : 'var(--label2)' };
     }
-    var lateOpen = T.filter(isLate);
-    var dueToday = T.filter(function (t) { return t.date === TODAY; });
-    var dueOpen = dueToday.filter(function (t) { return !t.done; });
-    var todayOpen = lateOpen.concat(dueOpen);
     var timed = dueOpen.filter(function (t) { return t.time; }).sort(function (a, b) { return a.time < b.time ? -1 : 1; });
-    var workOpen = WORK_ORDER.map(byId).filter(function (t) { return !t.done; });
+    var next = timed[0], then = timed[1];
+    var workOpen = WORK_ORDER.map(byId).filter(function (t) { return t && !t.done; });
     var isWork = /work$/.test(view);
     var mono = (props.render ?? 'full') !== 'full';
     var W = LISTS.work;
@@ -395,18 +433,18 @@ class Component extends DCLogic {
       badgeBg: mono ? 'var(--widget-chip)' : isWork ? 'var(--c-' + W.color + ')' : 'var(--tint-fill)',
       badgeInk: mono ? 'var(--widget-ink)' : 'var(--on-tint)',
       nameColor: mono ? 'var(--widget-ink)' : isWork ? 'var(--c-' + W.color + '-ink)' : 'var(--tint)',
-      overdue: lateOpen.length + ' overdue',
-      hasOverdue: !isWork && lateOpen.length > 0,
-      rows: (isWork ? workOpen : todayOpen).slice(0, view.indexOf('w-small') === 0 ? 3 : 4).map(wRow),
+      rows: (isWork ? workOpen : todayOpen).slice(0, 3).map(wRow),
       sections: [
         { header: 'Overdue', color: 'var(--red)', rows: lateOpen.map(wRow) },
         { header: 'Due Today', color: 'var(--label2)', rows: dueOpen.map(wRow) }
       ].filter(function (g) { return g.rows.length; }),
       left: todayOpen.length,
-      nextTitle: timed[0].title, nextTime: timed[0].time,
-      thenTitle: timed[1].title, thenTime: timed[1].time,
+      rectCaption: next ? 'Next · ' + next.time : 'Today',
+      rectTitle: next ? next.title : (todayOpen.length ? todayOpen.length + ' remaining' : 'All done'),
+      hasThen: !!then,
+      thenTitle: then ? then.title : '', thenTime: then ? then.time : '',
       done: wDone, total: wTotal,
-      dash: (ringC * wDone / wTotal).toFixed(1) + ' ' + ringC.toFixed(1)
+      dash: (wTotal ? ringC * wDone / wTotal : 0).toFixed(1) + ' ' + ringC.toFixed(1)
     };
 
     return {
@@ -420,7 +458,14 @@ class Component extends DCLogic {
       w: w,
       mainHref: 'Main' + (dark ? 'Dark' : '') + '.dc.html',
       quickAddHref: 'SystemQuickAdd' + (dark ? 'Dark' : '') + '.dc.html',
-      isGroups: ['today', 'upcoming', 'list-work', 'completed', 'search-demo'].indexOf(view) >= 0,
+      isTodaySub: view === 'today-sub',
+      todaySub: todaySub,
+      isGroups: !!groups.length,
+      isEmpty: !!empty,
+      emptyIcon: empty ? empty.icon : 'list',
+      emptyTitle: empty ? empty.title : '',
+      emptyDesc: empty && empty.desc ? empty.desc : '',
+      hasEmptyDesc: !!(empty && empty.desc),
       isLists: view === 'lists' || sidebar,
       isDetail: view === 'detail',
       isSummary: view === 'summary',
@@ -428,15 +473,16 @@ class Component extends DCLogic {
         // Morning summary (R2): today's tasks with no time, then the overdue count.
         var untimed = T.filter(function (t) { return open(t) && t.date === TODAY && !t.time; }).map(function (t) { return t.title; });
         var late = T.filter(function (t) { return open(t) && t.date && dayDiff(t.date) < 0; });
-        var body = untimed.join(', ') + '.';
-        if (late.length) body += ' ' + late.length + ' overdue: ' + late.map(function (t) { return t.title; }).join(', ') + '.';
-        return { title: 'Due Today', body: body };
+        var parts = [];
+        if (untimed.length) parts.push(untimed.join(', ') + '.');
+        if (late.length) parts.push(late.length + ' overdue: ' + late.map(function (t) { return t.title; }).join(', ') + '.');
+        return { title: 'Due Today', body: parts.join(' ') };
       })(),
       isNotify: view === 'notify',
       isSiri: view === 'siri',
       groups: groups,
       listGroups: listGroups,
-      surface: (props.surface ?? 'card') === 'sheet' ? 'var(--sheet-card)' : 'var(--card)',
+      surface: { card: 'var(--card)', sheet: 'var(--sheet-card)', plain: 'transparent' }[props.surface ?? 'card'],
       d: d, n: n, s: s
     };
   }

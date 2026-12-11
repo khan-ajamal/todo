@@ -15,12 +15,13 @@
 <div class="tk" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--bg)">
 <div style="padding: 56px 16px 0; display: flex; flex-direction: column">
 <div style="height: 44px; display: flex; justify-content: flex-end; align-items: center">
-<dc-import name="BarButton" icon="ellipsis" label="More" hint-size="44px,44px"></dc-import>
+<dc-import name="BarButton" icon="gear" label="Settings" href="{{settings}}" hint-size="44px,44px"></dc-import>
 </div>
 <h1 class="t-large" style="margin: 8px 4px 0">Today</h1>
-<p class="t-sub" style="margin: 0 4px; color: var(--label2)">Thursday 10 December · 4 remaining</p>
-<dc-import name="Tasks" view="today" theme="{{theme}}" hint-size="358px,520px"></dc-import>
+<dc-import name="Tasks" view="today-sub" empty="{{empty}}" hint-size="358px,20px"></dc-import>
+<dc-import name="Tasks" view="today" empty="{{empty}}" theme="{{theme}}" hint-size="358px,520px"></dc-import>
 </div>
+<div class="tk-edge" aria-hidden="true"></div>
 <div style="position: absolute; left: 16px; right: 16px; bottom: 100px">
 <dc-import name="NewTaskBar" href="{{quickAdd}}" hint-size="358px,48px"></dc-import>
 </div>
@@ -29,12 +30,12 @@
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"light","options":["light","dark"]},"empty":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     var theme = this.props.theme ?? 'light';
     var dk = theme === 'dark' ? 'Dark' : '';
-    return { theme: theme, quickAdd: 'SystemQuickAdd' + dk + '.dc.html' };
+    return { theme: theme, empty: !!this.props.empty, quickAdd: 'SystemQuickAdd' + dk + '.dc.html', settings: 'SystemSettings' + dk + '.dc.html' };
   }
 }
 </script>

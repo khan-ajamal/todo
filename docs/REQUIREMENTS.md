@@ -99,7 +99,7 @@ the rest at sign-off.
 | W2 | Each Home Screen widget is configurable to show Today, Upcoming, or any one list. Several widgets can show different lists. |
 | W3 | Tasks can be marked done directly in the widget without opening the app. |
 | W4 | Adding from a widget: a + button opens the app straight into quick-add with the keyboard up. (iOS widgets cannot accept typed text.) |
-| W5 | Lock Screen widgets, three kinds: progress ring (done / total today), next task (rectangular), and inline count ("3 tasks left today"). The quick-add button widget was dropped on 11 Dec 2026, because Apple's guidelines say a Lock Screen widget should show information and not only open the app. Quick-add from the Lock Screen is the W6 control. |
+| W5 | Lock Screen widgets, three kinds: progress ring (done / total today), next task (rectangular), and inline count ("4 remaining"; changed from "3 tasks left today" on 11 Dec 2026 so the app uses one count word, the same as Today's subtitle and the large widget). The quick-add button widget was dropped on 11 Dec 2026, because Apple's guidelines say a Lock Screen widget should show information and not only open the app. Quick-add from the Lock Screen is the W6 control. |
 | W6 | A Control Center control that opens quick-add. It can also be assigned to the Action button and the Lock Screen corners. |
 | W7 | A setting, "Show task details when locked", off by default. When off, a locked device shows counts and placeholders instead of titles, and marking done requires unlocking. |
 | W8 | No Live Activity or Dynamic Island in v1. |
