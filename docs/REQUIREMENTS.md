@@ -86,7 +86,7 @@ the rest at sign-off.
 |---|---------|
 | R1 | A task with a due time notifies at that time. |
 | R2 | Tasks with a date but no time do not notify individually. Instead, one morning summary notification lists what is due that day. |
-| R3 | Reminder notifications carry two actions: Mark Done and Snooze. |
+| R3 | Reminder notifications carry two actions: Mark as Done and Snooze (wording settled 11 Dec 2026; not "Done" alone, which on iPhone reads as "close"). |
 | R4 | Snooze offers a fixed set: in 1 hour, this evening, tomorrow morning. |
 | R5 | Location reminders: notify on arriving at or leaving any place, chosen by address search or a dropped pin. |
 | R6 | The app icon badge is a setting: off, overdue only, or overdue plus due today. (Kept on 11 Dec 2026 although the guidelines tie badges to unread notifications, because Apple's Reminders uses its badge the same way.) |

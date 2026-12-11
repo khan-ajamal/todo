@@ -89,7 +89,8 @@ Look at `project/Main.dc.html` first. Every screen follows it.
   pushed pages: a back chevron in a glass circle on the leading side
   (`aria-label` = the previous page's title), a centred title, no Save, no
   Cancel. Only creating a task (quick-add, share sheet) has an Add button.
-- One verb: "Mark as Done". Time is 24-hour ("09:30") in English. Relative
+- One verb: "Mark as Done", never "Done" alone (on iPhone "Done" means close,
+  and Edit List uses it for save and close). Time is 24-hour ("09:30") in English. Relative
   days: Yesterday, Today, Tomorrow; otherwise "Fri 11 Dec".
 - No count subtitles under titles (Today's "Thursday 10 December · 4
   remaining" is the one exception). No footers that describe the design.
