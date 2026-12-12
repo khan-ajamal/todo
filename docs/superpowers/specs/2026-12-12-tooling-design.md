@@ -234,7 +234,9 @@ A small hook of our own (tdd-guard does not support Swift):
 - After a green run, editing production code again needs a new red run, except
   for refactoring: an edit is allowed while the last run is green only if the
   agent declares a refactor (`scripts/test --refactor` starts a refactor
-  window that ends at the next run), and that run must stay green.
+  window that ends at the next run), and that run must stay green. If it
+  fails, the agent may keep editing to repair what the refactor broke; it
+  still cannot commit while tests fail (owner, 12 Dec 2026).
 - On GitHub, a pull request that changes production code must also change
   tests (a check over the diff). This cannot prove test-first order, but it
   catches code with no test at all.
